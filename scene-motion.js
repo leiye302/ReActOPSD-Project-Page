@@ -56,5 +56,16 @@
     }
     return {reset,cancel,run,sync};
   }
-  window.SceneMotion={pose,step,create};
+  // These cues describe motor commands; they never drive the motion. Capture
+  // the old decision before announcing the first command of a corrected plan.
+  function cue(id,commands){for(const c of commands)c.decision=id;return commands;}
+  function announce(s,c){
+    if(s.decision!==c.decision){s.decision=c.decision;s.decisionAt=s.pose.t;}
+    s.action=c.action;
+  }
+  function redirect(s,c){
+    s.intervention={time:s.pose.t,from:s.decision,age:s.pose.t-s.decisionAt,to:c.decision};
+    announce(s,c);
+  }
+  window.SceneMotion={pose,step,create,cue,announce,redirect};
 })();

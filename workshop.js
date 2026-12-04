@@ -10,8 +10,9 @@
   const steps = section.querySelector('.kitchen-steps');
   const pin = stage.querySelector('.decision-pin'), pinLabel = pin.firstElementChild;
   const note = section.querySelector('.decision-note');
-  const policyPanel=section.querySelector('.library-policy');
-  const libraryPolicy=policyPanel && window.LibraryPolicy?.mount(policyPanel);
+  const policyPanel=section.querySelector('.action-distribution');
+  const chart=policyPanel && window.ActionDistribution?.mount(policyPanel);
+  const policies={library:window.LibraryPolicy,glasshouse:window.GlasshousePolicy,print:window.PrintPolicy};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {SceneRig:room, SceneActor:actor} = window;
   if (!room || !actor) return;
@@ -93,7 +94,7 @@
       buttonText.textContent = s.phase === 'success' ? 'Try again' : s.phase === 'correcting' ? 'Correcting' : 'Rethink';
     }
     if (lastAction !== s.action) { lastAction = action.textContent = s.action; }
-    if(task==='library')libraryPolicy?.draw(s);
+    if(policies[task])chart?.draw(policies[task],s);
     paintDecision();
     if (scene.labels.length) {
       const flags = s.milestones;
@@ -146,10 +147,10 @@
     scene = scenes[id];
     if (!episodes.has(id)) episodes.set(id,scene.policy.create(actor.hand));
     task = section.dataset.task = id; world = episodes.get(id); s = world.state;
-    const showPolicy=id==='library'&&!!libraryPolicy;
+    const showPolicy=!!(chart && policies[id]);
     section.classList.toggle('has-action-policy',showPolicy);
     if(policyPanel)policyPanel.hidden=!showPolicy;
-    if(showPolicy)libraryPolicy.draw(s,true);
+    if(showPolicy)chart.draw(policies[id],s,true);
     section.querySelector('.scene-setting').textContent = scene.setting;
     section.querySelector('#kitchen-title').textContent = scene.title;
     section.querySelector('.kitchen-intro span').textContent = scene.intro;
@@ -184,14 +185,14 @@
     // On a phone the chart sits below the room. Keep the one episode clock
     // running while either is being read, never in a different room or tab.
     const regions=[stage];
-    if(task==='library'&&libraryPolicy)regions.push(policyPanel);
+    if(chart&&policies[task])regions.push(policyPanel);
     const seen=regions.map(el=>intersections.get(el)).filter(e=>e?.isIntersecting&&e.intersectionRatio>0);
     if(seen.length&&!framed)size();
     visible=seen.some(e=>visible||e.intersectionRatio>=.35);
     refresh();
   }, {threshold:[0,.35]});
   observer.observe(stage);
-  if(libraryPolicy)observer.observe(policyPanel);
+  if(chart)observer.observe(policyPanel);
   motion.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
 })();

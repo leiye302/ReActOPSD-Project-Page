@@ -1,7 +1,7 @@
 // These are checks of the scripted visualization; none of the values is a model measurement.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const w={};
-for(const name of ['scene-rig','scene-actor','scene-motion','library-scene','library-policy']){
+for(const name of ['scene-rig','scene-actor','scene-motion','library-scene','action-distribution','library-policy']){
   vm.compileFunction(fs.readFileSync(path.join(__dirname,'..',name+'.js'),'utf8'),['window'])(w);
 }
 const sample=w.LibraryPolicy.sample, seen=new Map();

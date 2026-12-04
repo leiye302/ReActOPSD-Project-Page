@@ -19,8 +19,7 @@
     let queue,active;
     // A semantic decision can span several motor commands (walk, turn, grasp).
     // The side panel reads this cue; it never advances or selects a command.
-    function cue(id,commands){for(const c of commands)c.decision=id;return commands;}
-    function select(id){if(id!==s.decision){s.decision=id;s.decisionAt=pose.t;}}
+    const {cue,announce,redirect}=engine;
     const walk=(x,z,action)=>({type:'walk',x,z,action});
     const face=(angle,action)=>({type:'face',angle,action});
     const hold=(duration,reach,action)=>({type:'pose',duration,reach,action,mode:reach?'reach':'idle'});
@@ -100,9 +99,8 @@
       if(s.phase!=='running'&&s.phase!=='failed')return false;
       motor.cancel();active=null;
       queue=[...wrongUndo(s.books.guide),...prepare(s.books.atlas)];
-      s.intervention={time:pose.t,from:s.decision,age:pose.t-s.decisionAt,to:queue[0].decision};
-      Object.assign(s,{phase:'correcting',intent:'atlas',action:queue[0].action,effect:'',focus:null,effectProgress:0});
-      select(queue[0].decision);return true;
+      Object.assign(s,{phase:'correcting',intent:'atlas',effect:'',focus:null,effectProgress:0});
+      redirect(s,queue[0]);return true;
     }
     function terminal(){
       const a=s.books.atlas,g=s.books.guide;
@@ -117,7 +115,7 @@
         if(!active){
           active=queue.shift();
           if(!active){terminal();return false;}
-          select(active.decision);s.action=active.action;active.start?.();
+          announce(s,active);active.start?.();
         }
         const a=s.books.atlas,g=s.books.guide;
         const done=motor.run(active,dt,a.at==='hand'||g.at==='hand');

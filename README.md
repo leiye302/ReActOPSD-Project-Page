@@ -18,7 +18,7 @@ Press **Rethink** while the robot works or after it fails. The simulation keeps 
 
 In each scene, a pin marks the first wrong choice on the book, irrigation selector or ink well itself. The caption remembers when it happened, even after correction. Intervene before that choice and no mistake is recorded.
 
-The Library also shows an **illustrative action distribution**. Its percentages are authored for the simulation, not model scores or benchmark data. The plot follows the current physical operation. Press Rethink to see the weight move to the first repair the scene actually needs; a marker preserves the previous choice during the switch. Glasshouse and Print studio keep the full-width scene layout.
+All three scenes show an **illustrative action distribution** synchronized to the robot, not model scores or benchmark data. Press Rethink to see which action takes over; a marker preserves the earlier choice. The first repair depends on the scene as it stands: a fern already watered only needs moving, while a coral impression must be recycled, not recoloured. Switching scenes also switches the chart to that episode's own state.
 
 The household before/after examples and paired GenEvolve image comparisons follow. Reconsideration heatmaps, training curves and the full benchmark table complete the page.
 
@@ -32,4 +32,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000/`. There is no build step. Figures, demo images, fonts and scripts are served locally. The demos support touch, keyboard navigation and the system's reduced-motion setting. Font licenses are in `assets/fonts/`.
 
-Optional: run `node tests/scenes.cjs`, `node tests/print.cjs` and `node tests/library-policy.cjs` to check scene recovery, decision synchronization and probability totals.
+Optional: run `node tests/scenes.cjs` and `node tests/print.cjs` to check scene recovery; `node tests/library-policy.cjs` and `node tests/workshop-policies.cjs` check decision synchronization, intervention transitions and probability totals.
