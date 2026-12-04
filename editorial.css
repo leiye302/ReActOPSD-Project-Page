@@ -30,8 +30,7 @@
 .score-pair{font:480 clamp(13px,1.1vw,16px)/1.5 var(--sans);color:#445060;white-space:nowrap}
 .score-pair i{margin-inline:.12em;font-style:normal;color:#627891}.score-pair b{font-weight:650;color:#19212b}
 .foot{min-height:100px}
-.topbar>.brand,.foot strong{color:var(--wordmark-blue)}
-.topbar[data-surface=night]>.brand{color:#8fc4ff;background:rgba(18,22,28,.94)}
+.foot strong{color:var(--wordmark-blue)}
 @media(max-width:700px){
   .opening{padding:clamp(88px,14svh,137px) 0 24px}
   .opening .o-type h1.hero-wordmark{font-size:clamp(41px,16.8vw,110px)}
@@ -56,13 +55,3 @@
   #results .ta-stage{max-height:max(140px,calc(100dvh - 165px))}
 }
 @media(prefers-reduced-motion:reduce){.fork-output p{transform:none;opacity:1;transition:none}}
-.topbar nav .project-resource{box-sizing:border-box;width:6.85em;padding-inline:0;line-height:1;letter-spacing:normal;gap:.45em}
-.topbar .project-resource:disabled{opacity:1;cursor:default}
-.topbar .project-resource span{font-size:1em;line-height:1}
-@media(max-width:375px){
-  .topbar{width:calc(100% - 16px)}
-  .topbar .brand{font-size:16px;padding-inline:2px}
-  .topbar nav{padding-inline:3px}
-  .topbar nav .project-resource{width:5.25em}
-  .topbar #chapters-toggle{padding-inline:7px}
-}

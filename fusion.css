@@ -1,22 +1,8 @@
-/* Daylight figure spreads, dark projection rooms, a single warm contact sheet. */
+/* Anchor navigation and the benchmark artwork's viewport limits. */
 :root{scroll-behavior:auto}
 @media(prefers-reduced-motion:no-preference){:root.chapter-jump{scroll-behavior:smooth}}
 .section-alias{display:block;height:0;scroll-margin-top:0}
 #studio,#field,#method,#diagnostic,#results,#training-curves,#main-results{scroll-margin-top:0}
-.topbar{
-  --nav-ink:#202126;--nav-glass:rgba(255,255,255,.94);--nav-rule:#1e273031;
-  width:min(1510px,calc(100% - 7vw));padding:0;box-shadow:none;border:none;
-  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
-  pointer-events:none;color:var(--nav-ink);
-}
-.topbar[data-surface=night]{--nav-ink:#f4f3ec;--nav-glass:rgba(26,28,27,.94);--nav-rule:#e7e8e04d}
-.topbar>.brand,.topbar>nav{pointer-events:auto}
-.topbar .brand{display:inline-flex;align-items:center;border-radius:100px;padding:6px 10px;letter-spacing:-.045em;background:var(--nav-glass)}
-.topbar nav{padding:4px 5px;border-radius:99px;background:var(--nav-glass);border:1px solid var(--nav-rule);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
-.topbar button{border-color:var(--nav-rule)}
-.topbar[data-surface=night] .project-resource{background:#e8ebda;border-color:transparent;color:#1a211d}
-.topbar[data-surface=night] #chapters-menu{color:#242623}
-.topbar[data-surface=night] button:enabled:hover,.topbar[data-surface=night] .brand:hover{color:#a3c9ff}
 .opening .intro-down{color:#404e64}
 #results.ta-section{padding:clamp(70px,8.3svh,105px) 0 clamp(44px,6.5svh,88px)}
 .ta-heading{margin:0 0 clamp(20px,3.15svh,40px)}
@@ -28,6 +14,5 @@
 #training-curves{background:#fafaf8}
 .foot{border-top:1px solid #d7d9d7}.foot a:hover{text-decoration:underline}
 @media(max-width:670px){
-  .topbar{width:calc(100% - 22px)}.topbar .brand{padding:5px 7px}.topbar nav{gap:3px}
   #results.ta-section{padding:66px 0 45px}.ta-heading h2{font-size:clamp(34px,8.7vw,52px)}
 }

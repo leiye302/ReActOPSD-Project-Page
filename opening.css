@@ -1,29 +1,39 @@
-/* Type only: keep the original silk canvas, projection and branch labels. */
+/* One viewport, one example. The original silk and its projected labels share
+   the same canvas coordinates; only their typography and surrounding space change. */
+.opening {
+  justify-content: flex-start;
+  padding: clamp(108px, 15svh, 170px) 0 clamp(26px, 5svh, 62px);
+}
+.opening .o-type { width: min(92%, 920px); }
 .opening .o-type h1.hero-wordmark {
-  font-size: clamp(52px, min(7.4vw, 12svh), 108px);
-  font-weight: 650;
-  line-height: 1.03;
-  letter-spacing: -.05em;
+  font: 610 clamp(62px, min(8.2vw, 12.2svh), 112px)/1.02 var(--display);
+  color: var(--wordmark-blue); letter-spacing: -.033em;
 }
 .opening .hero-tagline {
-  margin-top: clamp(12px, 1.8svh, 20px);
-  font-size: clamp(22px, 2.35vw, 34px);
-  font-weight: 510;
-  line-height: 1.16;
-  letter-spacing: -.035em;
+  margin: clamp(14px, 2svh, 22px) auto 0;
+  font: 500 clamp(23px, 2.15vw, 32px)/1.21 var(--display);
+  color: var(--ink); letter-spacing: -.013em;
 }
 .opening .o-caption {
-  margin-top: clamp(7px, 1.2svh, 12px);
-  font-size: clamp(15px, 1.2vw, 19px);
-  line-height: 1.45;
-  letter-spacing: -.012em;
+  margin: 9px auto 0; max-width: 53ch;
+  font: 400 clamp(16px, 1.28vw, 19px)/1.5 var(--sans);
+  color: var(--body-ink); letter-spacing: -.008em;
 }
+.opening .flow-stage { margin-block: auto; }
+.fork-output p { font-weight: 550; font-size: clamp(17px, 1.58vw, 26px); letter-spacing: -.012em; }
+.fork-output .fork-original { color: #535962; }
+.fork-output .fork-rethink { color: var(--wordmark-blue); }
 @media (max-width: 700px) {
-  .opening .o-type h1.hero-wordmark { font-size: clamp(48px, 13.4vw, 72px); }
-  .opening .hero-tagline { font-size: clamp(20px, 4.65vw, 26px); }
+  .opening { padding: clamp(99px, 16svh, 150px) 0 26px; }
+  .opening .o-type h1.hero-wordmark { font-size: clamp(48px, 13.6vw, 78px); }
+  .opening .hero-tagline { font-size: clamp(20px, 4.6vw, 25px); }
+  .opening .o-caption { max-width: 31ch; font-size: 16px; }
+  .fork-output p { font-size: clamp(15px, 3.5vw, 20px); }
 }
-@media (min-width: 701px) and (max-height: 550px) {
-  .opening .o-type h1.hero-wordmark { font-size: clamp(44px, 11svh, 60px); }
-  .opening .hero-tagline { margin-top: 6px; font-size: 21px; }
-  .opening .o-caption { margin-top: 5px; }
+@media (max-height: 580px) and (orientation: landscape) {
+  .opening { padding: 68px 0 13px; }
+  .opening .o-type h1.hero-wordmark { font-size: clamp(39px, 10svh, 58px); }
+  .opening .hero-tagline { margin-top: 5px; font-size: 21px; }
+  .opening .o-caption { margin-top: 4px; font-size: 15px; }
+  .opening .flow-stage { flex: 0 1 auto; min-height: 120px; height: 37svh; max-height: 200px; }
 }

@@ -1,0 +1,286 @@
+/* Page furniture is neutral. Colour belongs to the authored figures, the
+   project signature and the one decision a visitor can change. */
+:root {
+  --ink: #1d1d1f; --body-ink: #48484d; --muted: #626268;
+  --paper: #fff; --tint: #f5f5f7; --rule: #dedee2; --track: #e7e7eb;
+  --wordmark-blue: #0865cf; --accent: #006edb; --blue: var(--accent);
+  --gutter: clamp(20px, 6.25vw, 90px);
+  --page-width: min(1260px, calc(100% - var(--gutter) - var(--gutter)));
+  --reading-width: min(1050px, calc(100% - var(--gutter) - var(--gutter)));
+  --chapter-space: clamp(86px, 8.6vw, 140px);
+  --display-size: clamp(43px, 5.55vw, 80px);
+  --section-size: clamp(36px, 4.1vw, 58px);
+  --lead: clamp(17px, 1.4vw, 21px);
+  --frame: clamp(16px, 1.8vw, 26px);
+}
+
+/* A single masthead, not three floating islands. Both resource buttons keep
+   the same treatment; Rethink is the primary action inside the work itself. */
+.topbar {
+  top: 8px; width: min(1030px, calc(100% - 36px)); height: 54px;
+  padding: 0 10px 0 20px; border: 1px solid rgb(25 25 30 / 9%); border-radius: 18px;
+  color: var(--ink); background: rgb(255 255 255 / 95%); box-shadow: 0 5px 22px rgb(0 0 0 / 4%);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.topbar .brand { color: var(--wordmark-blue); font: 630 20px/1 var(--display); letter-spacing: -.026em; }
+.topbar nav { gap: 7px; padding: 0; border: 0; background: none; }
+.topbar button, .topbar nav .project-resource {
+  min-height: 32px; height: auto; padding: 6px 13px; gap: .38em;
+  color: var(--ink); border: 1px solid #b8b8be; background: transparent;
+  font: 500 13px/1.2 var(--sans); letter-spacing: -.005em; box-shadow: none;
+}
+.topbar nav .project-resource { width: 6.1em; justify-content: center; padding-inline: 0; }
+.topbar .project-resource:disabled { opacity: 1; cursor: default; }
+.topbar #chapters-toggle { border-color: transparent; }
+.topbar .project-resource:is(a:hover,:focus-visible), .topbar #chapters-toggle:is(:hover,[aria-expanded=true]) {
+  color: var(--ink); background: var(--tint); border-color: #ababaf;
+}
+#chapters-menu { top: calc(100% + 12px); min-width: 182px; border-color: var(--rule); font-size: 13px; }
+
+/* Broad spreads for media; the column for a claim or a paragraph is narrower. */
+#approach, #action-lock-in, #kitchen, #studio, #training-curves.training-spread { background: var(--tint); }
+#results.ta-section, #method, #field.contact-section, #diagnostic.cut-room, #main-results { background: var(--paper); }
+#approach, #results.ta-section, #action-lock-in, #method, #kitchen, #studio,
+#diagnostic.cut-room, #training-curves.training-spread, #main-results { padding: var(--chapter-space) 0; }
+.ta-wrap, .plate-sheet, .kitchen-sheet, .contact-shell, #studio .csc-inner,
+.cut-wrap, #training-curves .shell { width: var(--page-width); margin-inline: auto; }
+.approach-sheet, .lock-sheet { width: var(--reading-width); }
+
+#results #atlas-heading, #method #method-title, #kitchen #kitchen-title {
+  font: 600 var(--display-size)/1.055 var(--display);
+  letter-spacing: -.017em; text-wrap: balance; color: var(--ink);
+}
+#approach-title, #lock-title, #field #contact-title, #studio .csc-head h2,
+#diagnostic #cut-title, #training-curves #training-question, #main-results #scores-title {
+  font: 600 var(--section-size)/1.075 var(--display);
+  letter-spacing: -.014em; text-wrap: balance; color: var(--ink);
+}
+.approach-sheet { gap: clamp(32px, 6vw, 90px); align-items: center; padding: 0; border: 0; }
+.approach-copy { color: var(--body-ink); font: 400 clamp(17px, 1.28vw, 19px)/1.55 var(--sans); }
+.approach-copy strong, .lock-recovery strong { font-weight: 620; color: var(--wordmark-blue); }
+.approach-copy code { font-weight: 560; color: var(--ink); }
+.approach-copy a, .lock-source a, .lock-recovery a {
+  color: #065fb8; text-decoration: none; font-weight: 500;
+}
+.approach-copy a:hover, .lock-source a:hover, .lock-recovery a:hover { text-decoration: underline; }
+.ta-heading, #method .plate-head { text-align: center; margin: 0 auto clamp(35px, 4.6vw, 70px); }
+#results #atlas-heading { max-width: 17ch; margin-inline: auto; }
+.ta-figure { width: min(1050px, 100%); }
+#results .ta-stage { margin-inline: auto; }
+
+/* One finding and its comparison share one sheet and a common set of rules. */
+#lock-title { max-width: 22ch; }
+.lock-evidence {
+  gap: clamp(24px, 3.5vw, 52px); margin-top: clamp(26px, 3.2vw, 46px);
+  padding: clamp(24px, 3.1vw, 46px); border-radius: var(--frame); background: #fff;
+}
+.lock-stat strong { color: var(--ink); font-weight: 580; letter-spacing: -.04em; }
+.lock-stat > span { color: var(--ink); font-weight: 560; }
+.lock-reading, .lock-case figcaption p { color: var(--body-ink); font-weight: 400; }
+.lock-definition { color: var(--muted); font-weight: 400; }
+.lock-case { padding-left: clamp(24px, 3.5vw, 52px); border-left: 1px solid var(--rule); }
+.lock-case h3 { color: var(--ink); font-weight: 600; letter-spacing: -.017em; }
+.lock-table th, .lock-table td { border-color: var(--rule); }
+.lock-table thead th { color: var(--muted); }
+.lock-table tbody th, .lock-table td { color: var(--ink); }
+.lock-table meter { --lock-ink: #929298; background: var(--track); }
+.lock-table td:last-child meter { --lock-ink: var(--wordmark-blue); }
+.lock-table meter::-webkit-meter-bar { background: var(--track); }
+.lock-source { margin-top: 15px; }
+.lock-method, .tc-takeaway, #studio .csc-prompt, .contact-task, .kitchen-intro {
+  color: var(--body-ink); font: 400 var(--lead)/1.48 var(--sans); letter-spacing: -.009em;
+}
+.lock-method { max-width: 61ch; margin-top: 19px; }
+.lock-recovery { max-width: 68ch; margin: 24px auto 0; color: var(--body-ink); font-weight: 400; }
+.plate-image {
+  padding: clamp(5px, 1.1vw, 16px); background: white; border: 1px solid var(--rule);
+  border-radius: var(--frame); overflow: hidden;
+}
+.plate-image:hover { border-color: #a8a8ae; }
+
+/* The task selector is the last thing read before the scene it operates. */
+.kitchen-head { text-align: center; margin: 0 auto clamp(24px, 3vw, 44px); }
+.kitchen-kicker { color: var(--muted); font: 500 clamp(14px, 1.15vw, 17px)/1.4 var(--sans); }
+.kitchen-kicker .scene-setting { color: var(--ink); font-weight: 600; }
+.kitchen-kicker span[aria-hidden] { color: #929298; }
+#kitchen #kitchen-title { max-width: 22ch; margin: 12px auto 0; }
+.kitchen-intro { max-width: 62ch; margin: 16px auto 20px; text-wrap: pretty; }
+.kitchen-intro strong { color: var(--ink); }
+.kitchen-tasks, .contact-index, #studio .csc-strip {
+  display: inline-flex; width: fit-content; max-width: 100%; gap: 2px; justify-content: center;
+  padding: 4px; border-radius: 50px; background: var(--track);
+}
+.kitchen-tasks button, .contact-index button, #studio .csc-frame {
+  min-height: 36px; padding: 6px 15px; background: transparent; border: 0; border-radius: 30px;
+  color: #46464b; font: 520 14px/1.25 var(--sans);
+}
+.kitchen-tasks button[aria-pressed=true], .contact-index button[aria-pressed=true], #studio .csc-frame[aria-pressed=true] {
+  color: var(--ink); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+#kitchen .kitchen-stage { background: #fff; border: 1px solid #dedee2; border-radius: var(--frame); box-shadow: none; }
+#kitchen .library-policy { background: #fff; color: var(--ink); border-color: var(--rule); }
+.lp-state { padding: 0; background: transparent; }
+.lp-glyph { display: none; }
+.lp-heading h3 { margin: 10px 0 5px; font-weight: 600; letter-spacing: -.016em; color: var(--ink); }
+.lp-topline { justify-content: flex-start; }
+#library-policy-source, .lp-note-key { color: var(--muted); }
+.lp-chosen::before { background: none; }
+.lp-name, .lp-value, .lp-note { color: var(--body-ink); }
+.lp-name::before { display: none; }
+.lp-track { height: 5px; background: var(--track); }
+.lp-track::after { background: none; }
+.lp-note, .kitchen-controls { border-color: var(--rule); }
+.library-policy[data-mode=repair] { --signal: var(--accent); --signal-deep: #075ab5; }
+.kitchen-status { color: var(--ink); }
+#kitchen-rethink:enabled { background: var(--accent); }
+
+/* Two kinds of image comparison, both presented in daylight. The artwork
+   carries its own colours and stays uncropped in the paired gallery. */
+.contact-shell { padding-block: var(--chapter-space); grid-template-columns: minmax(0,.76fr) minmax(0,1.15fr); }
+#field #contact-title { max-width: 13ch; }
+.contact-task { margin: 17px 0 23px; }
+.contact-gate { border-radius: var(--frame); }
+.contact-gate:focus-within { outline: none; }
+.contact-gate:has(.contact-range:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+#studio { --scr-ice: var(--wordmark-blue); --scr-dim: var(--muted); color: var(--ink); }
+.csc-caption { margin: 13px 0 clamp(22px, 2.2vw, 34px); }
+.csc-diptych { background: transparent; gap: clamp(10px, 1.7vw, 25px); }
+.csc-print { height: clamp(250px, 37vw, 530px); background: #fff; border-radius: var(--frame); }
+.csc-diptych figcaption { padding-top: 10px; color: var(--body-ink); font: 560 15px/1.35 var(--sans); }
+.csc-diptych figure:last-child figcaption { color: var(--wordmark-blue); }
+#studio .csc-controls button, #studio .csc-close {
+  width: 40px; height: 40px; border-color: var(--rule); color: var(--ink); background: #fff;
+}
+#studio .csc-controls button:hover, #studio .csc-close:hover { background: var(--track); border-color: #b8b8be; color: var(--ink); }
+#studio .csc-strip { display: flex; margin: 24px auto 0; }
+#studio .csc-frame:hover { color: var(--ink); }
+.csc-dialog { padding: clamp(12px, 2vw, 25px); background: #fff; color: var(--ink); border: none; border-radius: var(--frame); }
+.csc-dialog::backdrop { background: rgb(22 22 25 / 58%); }
+.csc-originals figcaption, .csc-originals figcaption a { color: var(--body-ink); }
+.csc-originals figure:last-child figcaption { color: var(--wordmark-blue); }
+
+/* The original plots and legend keep their scientific colours. The frames,
+   labels and playheads use the same typescale and neutral surfaces as the demos. */
+.cut-wrap > header { margin-bottom: clamp(22px, 2.6vw, 40px); }
+.cut-key, .cut-transport output, .tc-controls output, .tc-cap span { color: var(--muted); }
+.cut-plate figcaption, .tc-cap h3 { color: var(--ink); font-weight: 600; letter-spacing: -.013em; }
+.cut-plot, .cut-transport, .tc-controls { border-color: var(--rule); }
+.cut-key i { outline-color: #c4c4c8; }
+.cut-transport, .tc-controls { margin-top: 24px; padding-top: 16px; }
+.cut-play, .tc-play { width: 40px; height: 40px; flex: none; border-color: var(--rule); background: white; color: var(--ink); }
+.cut-transport input::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--accent) var(--cut-fill,0%), var(--track) 0); }
+.cut-transport input::-webkit-slider-thumb { background: var(--accent); }
+.cut-transport input::-moz-range-progress, .cut-transport input::-moz-range-thumb { background: var(--accent); }
+#training-curves .tc-controls input { accent-color: var(--accent); }
+.tc-takeaway { margin-top: 12px; margin-bottom: 25px; }
+.tc-keys { gap: 4px 16px; margin-bottom: 17px; }
+.tc-keys button { color: var(--body-ink); font-size: 13px; min-height: 32px; }
+.tc-keys button[data-key=ReActOPSD] i { background: var(--wordmark-blue); }
+.tc-fig g[data-m=ReActOPSD] { stroke: var(--wordmark-blue); }
+.tc-pair { gap: clamp(14px, 1.6vw, 24px); }
+.tc-fig { min-width: 0; border-radius: var(--frame); background: #fff; padding: clamp(16px, 1.8vw, 28px); }
+.tc-cap { align-items: baseline; flex-wrap: wrap; }
+.tc-cap h3 { font-size: clamp(20px, 1.75vw, 25px); }
+
+/* Summary numbers are editorial figures; blue identifies our endpoint, not
+   every number on the page. The original full-resolution table follows. */
+#main-results .plate-head { text-align: left; margin: 0 0 clamp(24px, 3.3vw, 46px); }
+.score-strip { width: 100%; margin-bottom: clamp(26px, 3.4vw, 50px); border-radius: var(--frame); padding: clamp(22px, 3vw, 42px); background: var(--tint); }
+.score-strip h3 { color: var(--ink); border-color: var(--rule); font-weight: 580; }
+.score-list { gap: 0; }
+.score-list > div { padding: clamp(17px, 2vw, 28px) clamp(14px, 2.3vw, 34px) 0; }
+.score-list > div:first-child { padding-left: 0; }
+.score-list > div + div { border-left: 1px solid var(--rule); }
+.score-list dt { font-weight: 580; color: var(--ink); }
+.score-list strong { color: var(--ink); font-weight: 580; font-size: clamp(40px, 4.45vw, 66px); letter-spacing: -.03em; }
+.score-strip h3 span, .score-list dt span, .score-pair { color: var(--muted); }
+.score-pair b { color: var(--wordmark-blue); font-weight: 600; }
+footer { background: var(--tint); }
+.foot { position: relative; width: var(--reading-width); padding: clamp(58px, 7.2vw, 104px) 0; justify-content: center; gap: 12px 24px; flex-wrap: wrap; text-align: center; border: 0; }
+.foot > div { flex: 0 0 100%; margin: 0 0 8px; }
+.foot strong { font: 600 clamp(20px, 1.6vw, 24px)/1.25 var(--display); letter-spacing: -.02em; }
+.foot p { max-width: 32ch; margin: 12px auto 6px; color: var(--ink); font: 580 clamp(24px, 2.7vw, 39px)/1.14 var(--display); letter-spacing: -.018em; }
+.foot a { color: #065fb8; font: 500 15px/1.5 var(--sans); }
+.foot a[href="#top"] { position: absolute; right: 0; bottom: 25px; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; color: var(--ink); background: #e9e9ed; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .topbar button, .topbar nav .project-resource, .plate-image, #studio .csc-frame,
+  .contact-index button, .kitchen-tasks button { transition: background-color .16s, border-color .16s, color .16s; }
+}
+@media (max-width: 900px) {
+  :root { --gutter: clamp(20px, 4.6vw, 40px); }
+  .lock-evidence { gap: 25px; }
+  .lock-case { padding-left: 24px; }
+}
+@media (min-width: 781px) {
+  .approach-sheet { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); }
+  #approach-title { font-size: clamp(33px, 3.25vw, 49px); }
+  #kitchen { padding-top: clamp(72px, 8svh, 108px); }
+  #kitchen #kitchen-title { max-width: 27ch; font-size: clamp(42px, 4.4vw, 68px); }
+  #kitchen .kitchen-head { margin-bottom: clamp(18px, 2.3svh, 30px); }
+}
+@media (min-width: 781px) and (max-height: 800px) {
+  #kitchen .kitchen-intro { margin: 10px auto 13px; }
+}
+@media (max-width: 780px) {
+  :root {
+    --gutter: clamp(18px, 5.8vw, 32px); --frame: 17px;
+    --chapter-space: clamp(60px, 10vw, 84px); --section-size: clamp(32px, 6.8vw, 46px);
+    --display-size: clamp(38px, 8vw, 56px);
+  }
+  .topbar { width: calc(100% - 18px); height: 48px; top: 7px; padding: 0 7px 0 14px; border-radius: 16px; }
+  .topbar nav { gap: 4px; }
+  .topbar .brand { font-size: 18px; }
+  .topbar button, .topbar nav .project-resource { min-height: 34px; font-size: 12px; }
+  .approach-sheet { grid-template-columns: 1fr; gap: 19px; }
+  .approach-copy { max-width: 57ch; }
+  .lock-evidence { grid-template-columns: 1fr; gap: 22px; padding: clamp(17px, 4.5vw, 28px); }
+  .lock-case { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .lock-stat strong { font-size: clamp(65px, 13vw, 86px); }
+  .lock-reading, .lock-definition { max-width: 58ch; }
+  .lock-table td, .lock-table th { padding-inline: 4px; }
+  .lock-table td:first-child, .lock-table th:first-child { padding-left: 0; }
+  #kitchen #kitchen-title { max-width: 24ch; font-size: clamp(34px, 7.6vw, 52px); }
+  .kitchen-intro { margin: 12px auto 17px; max-width: 45ch; }
+  #kitchen .lp-heading h3 { margin: 0; }
+  .lp-topline { justify-content: flex-end; }
+  .contact-shell { grid-template-columns: 1fr; gap: 23px; }
+  #field #contact-title { max-width: 19ch; }
+  .contact-task { min-height: 0; max-width: 42ch; margin: 11px 0 17px; }
+  .csc-diptych { gap: 10px; }
+  .csc-print { height: clamp(155px, 52vw, 310px); border-radius: 12px; }
+  .csc-diptych figcaption { font-size: 13px; }
+  #studio .csc-strip { gap: 4px; flex-wrap: wrap; border-radius: 20px; }
+  #studio .csc-frame { padding: 6px 12px; font-size: 13px; white-space: nowrap; }
+  .tc-pair { grid-template-columns: 1fr; }
+  .tc-fig { padding: clamp(13px, 3.1vw, 22px); }
+  .tc-cap h3 { font-size: 21px; }
+  .score-strip { padding: 18px; }
+  .score-list { display: block; }
+  .score-list > div, .score-list > div:first-child, .score-list > div + div {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+    gap: 6px 10px; border: 0; padding: 16px 0;
+  }
+  .score-list > div + div { border-top: 1px solid var(--rule); }
+  .score-list > div:last-child { padding-bottom: 0; }
+  .score-list dd { text-align: right; }
+  .score-list strong { font-size: clamp(35px, 7.5vw, 48px); margin: 0 0 5px; }
+}
+@media (max-width: 460px) {
+  .kitchen-tasks button, .contact-index button { flex: none; min-height: 36px; padding-inline: 12px; font-size: 13px; }
+  #studio .csc-strip { width: auto; background: none; padding: 0; gap: 4px; }
+  #studio .csc-frame { min-height: 36px; padding: 7px 10px; }
+  #studio .csc-frame[aria-pressed=true] { background: #fff; box-shadow: inset 0 0 0 1px #c9c9cd; }
+  .foot { padding-bottom: 80px; }
+  .foot a[href="#top"] { right: calc(50% - 18.5px); bottom: 19px; }
+}
+@media (max-width: 369px) {
+  .topbar { width: calc(100% - 12px); padding: 0 5px 0 10px; }
+  .topbar .brand { font-size: 16px; }
+  .topbar nav { gap: 2px; }
+  .topbar #chapters-toggle { padding-inline: 6px; }
+  .topbar nav .project-resource { width: 5.35em; }
+  .kitchen-tasks button { padding-inline: 9px; }
+  .score-strip { padding: 14px; }
+  .score-list strong { font-size: 32px; }
+}
