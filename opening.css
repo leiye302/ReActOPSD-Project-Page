@@ -1,57 +1,29 @@
-/* A close-up from the library, on an unframed editorial spread. */
-.project-opening {
-  min-height: 100vh; min-height: 100svh; display: grid; align-content: center;
-  padding: clamp(88px,12vh,150px) 0 clamp(52px,8vh,104px);
-  background: #fff; color: #1b2026;
+/* Type only: keep the original silk canvas, projection and branch labels. */
+.opening .o-type h1.hero-wordmark {
+  font-size: clamp(52px, min(7.4vw, 12svh), 108px);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -.05em;
 }
-.opening-spread {
-  width: min(1140px,calc(100% - 12vw)); margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.15fr);
-  gap: clamp(12px,3vw,58px); align-items: center;
+.opening .hero-tagline {
+  margin-top: clamp(12px, 1.8svh, 20px);
+  font-size: clamp(22px, 2.35vw, 34px);
+  font-weight: 510;
+  line-height: 1.16;
+  letter-spacing: -.035em;
 }
-.opening-copy { padding: 0 0 2.5%; }
-.project-opening h1 {
-  color: #095fcf; margin: 0 0 clamp(17px,2.1vw,33px);
-  font: 665 clamp(56px,6.55vw,96px)/.99 var(--display); letter-spacing: -.052em;
+.opening .o-caption {
+  margin-top: clamp(7px, 1.2svh, 12px);
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -.012em;
 }
-.opening-claim {
-  color: #20252a; margin: 0;
-  font: 545 clamp(31px,3.45vw,52px)/1.08 var(--display); letter-spacing: -.044em;
+@media (max-width: 700px) {
+  .opening .o-type h1.hero-wordmark { font-size: clamp(48px, 13.4vw, 72px); }
+  .opening .hero-tagline { font-size: clamp(20px, 4.65vw, 26px); }
 }
-.opening-try {
-  display: inline-flex; width: fit-content; align-items: center; gap: 11px;
-  min-height: 43px; padding: 10px 18px; margin-top: clamp(22px,2.65vw,39px);
-  border-radius: 99px; background: #19242d; color: white;
-  font: 570 15px/1.25 var(--sans); transition: background .18s ease;
+@media (min-width: 701px) and (max-height: 550px) {
+  .opening .o-type h1.hero-wordmark { font-size: clamp(44px, 11svh, 60px); }
+  .opening .hero-tagline { margin-top: 6px; font-size: 21px; }
+  .opening .o-caption { margin-top: 5px; }
 }
-.opening-try:hover { background: #075ac4; }
-.opening-try svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.opening-study { min-width: 0; width: 100%; margin: 0; }
-.opening-frame { position: relative; aspect-ratio: 570/330; width: 100%; }
-#opening-portrait { display: block; position: relative; width: 100%; height: 100%; }
-.opening-fallback { position: absolute; inset: 0; display: flex; gap: 15px; align-items: center; justify-content: center; color: #f7deac; }
-.opening-fallback i,.opening-fallback b { align-content: center; width: 20%; aspect-ratio: .75; background: #a45241; border-radius: 2px 5px 5px 2px; border-left: 5px solid #813f36; box-shadow: 3px 4px #e8e0d2; text-align: center; font: 520 clamp(15px,2vw,27px) Georgia, serif; }
-.opening-fallback b { background: #285b87; border-color: #173d63; }
-.opening-frame[data-ready] .opening-fallback { display: none; }
-.opening-caption {
-  width: min(89%,460px); margin: 4px auto 0; padding: 12px 1px 0; border-top: 1px solid #dadeda;
-  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-  font: 450 clamp(12px,1.02vw,15px)/1.35 var(--sans); letter-spacing: -.015em;
-}
-.opening-caption strong { color: #333d43; font-weight: 600; }
-.opening-caption span { color: #616a70; text-align: right; }
-.opening-caption[data-action=correct] span { color: #075ac4; }
-@media (max-width: 740px) {
-  .project-opening { padding: max(78px,10svh) 0 max(35px,5svh); }
-  .opening-spread { width: min(540px,calc(100% - 32px)); grid-template-columns: 1fr; gap: clamp(15px,4svh,38px); }
-  .opening-copy { padding: 0; text-align: center; }
-  .project-opening h1 { font-size: clamp(50px,11.7vw,76px); margin-bottom: 13px; }
-  .opening-claim { font-size: clamp(28px,6.1vw,38px); }
-  .opening-try { margin-top: 19px; }
-  .opening-caption { width: 90%; margin-top: 1px; padding-top: 9px; }
-}
-@media (min-width: 741px) and (max-height: 520px) {
-  .project-opening { padding: 70px 0 22px; }
-  .opening-spread { max-width: 880px; }
-}
-@media (prefers-reduced-motion: reduce) { .opening-try { transition: none; } }

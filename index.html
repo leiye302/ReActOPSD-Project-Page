@@ -6,11 +6,11 @@
 <title>ReActOPSD — Rethinking the next action</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="page.css?v=10"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="wheel.css"><link rel="stylesheet" href="finish.css">
-<script defer src="hero.js?v=5"></script><script defer src="mechanism.js"></script><script defer src="wheel.js?v=11"></script><script defer src="experience.js"></script>
+<script defer src="hero.js?v=6"></script><script defer src="mechanism.js"></script><script defer src="wheel.js?v=11"></script><script defer src="experience.js"></script>
 <link rel="stylesheet" href="trends.css?v=10"><script defer src="assets/trends/observations.js"></script><script defer src="trends.js?v=10"></script>
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
-<link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><link rel="stylesheet" href="opening.css?v=5"><script defer src="plates.js"></script>
+<link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><link rel="stylesheet" href="opening.css?v=6"><script defer src="plates.js"></script>
 <link rel="stylesheet" href="workshop.css?v=5">
 <script defer src="scene-rig.js"></script><script defer src="scene-actor.js"></script><script defer src="scene-motion.js?v=5"></script>
 <script defer src="library-art.js?v=5"></script><script defer src="library-scene.js?v=4"></script>
@@ -22,21 +22,16 @@
   <a href="#results">Five benchmarks</a><a href="#demo">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
 </div></div><button class="github-slot project-resource" type="button" disabled>GitHub <span aria-hidden="true">↗</span></button><a class="project-resource" href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav></header>
 <main>
-<section id="top" class="project-opening" aria-labelledby="opening-title">
-  <div class="opening-spread">
-    <div class="opening-copy">
-      <h1 id="opening-title">ReActOPSD</h1>
-      <p class="opening-claim">Keep the reasoning.<br>Rethink the action.</p>
-      <a class="opening-try" href="#demo">Try Rethink <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg></a>
-    </div>
-    <figure class="opening-study" aria-label="A robot initially picks the red guide, puts it back, and picks up the requested blue atlas.">
-      <div class="opening-frame">
-        <div class="opening-fallback" aria-hidden="true"><i>Guide</i><b>Atlas</b></div>
-        <canvas id="opening-portrait" width="570" height="330" aria-hidden="true"></canvas>
-      </div>
-      <figcaption class="opening-caption"><strong>Fetch the blue atlas.</strong><span aria-hidden="true">Checking the books.</span></figcaption>
-    </figure>
+<section id="top" class="opening" aria-labelledby="opening-title">
+  <div class="o-type">
+    <h1 id="opening-title" class="hero-wordmark">ReActOPSD</h1>
+    <p class="hero-tagline">One thought. Two ways forward.</p>
+    <p class="o-caption">The fridge is closed. The agent thinks it might need a key.</p>
   </div>
+  <figure class="flow-stage" aria-label="One ALFWorld training example">
+    <canvas id="route-art" aria-hidden="true"></canvas>
+    <figcaption class="fork-output"><p class="fork-original"><span class="sr">Sampled action: </span>Go to the cabinet.</p><p class="fork-rethink"><span class="sr">Correction target: </span>Rethink <span aria-hidden="true">→</span> Open the fridge.</p></figcaption>
+  </figure>
 </section>
 <section id="results" class="chapter" aria-label="Results"></section>
 <span id="demo" class="section-alias" aria-hidden="true"></span>
