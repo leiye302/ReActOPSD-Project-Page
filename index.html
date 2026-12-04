@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta name="description" content="ReActOPSD. One thought. Two ways forward. An interactive research project on action-level self-distillation.">
+<title>ReActOPSD — One thought. Two ways forward.</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="page.css?v=10"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="wheel.css"><link rel="stylesheet" href="finish.css">
+<script defer src="hero.js"></script><script defer src="mechanism.js"></script><script defer src="wheel.js?v=11"></script><script defer src="experience.js"></script>
+<link rel="stylesheet" href="trends.css?v=10"><script defer src="assets/trends/observations.js"></script><script defer src="trends.js?v=10"></script>
+<link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
+<script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
+<link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><script defer src="plates.js"></script>
+</head>
+<body><a class="skip" href="#results">Skip to results</a>
+<header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
+  <a href="#results">Five benchmarks</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
+</div></div><button class="github-slot project-resource" type="button" disabled>GitHub <span aria-hidden="true">↗</span></button><a class="project-resource" href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<section id="top" class="opening" aria-labelledby="opening-title">
+  <div class="o-type">
+    <h1 id="opening-title" class="hero-wordmark">ReActOPSD</h1>
+    <p class="hero-tagline">One thought. Two ways forward.</p>
+    <p class="o-caption">The fridge is closed. The agent thinks it might need a key.</p>
+  </div>
+  <figure class="flow-stage" aria-label="One ALFWorld training example">
+    <canvas id="route-art" aria-hidden="true"></canvas>
+    <figcaption class="fork-output"><p class="fork-original"><span class="sr">Sampled action: </span>Go to the cabinet.</p><p class="fork-rethink"><span class="sr">Correction target: </span>Rethink <span aria-hidden="true">→</span> Open the fridge.</p></figcaption>
+  </figure>
+</section>
+<section id="results" class="chapter" aria-label="Results"></section>
+<section id="field" class="chapter" aria-label="Household actions"></section>
+<span id="screening" class="section-alias" aria-hidden="true"></span>
+<section id="studio" class="chapter" aria-label="Image generation"></section>
+<section id="method" class="chapter paper-plate" aria-labelledby="method-title">
+  <div class="plate-sheet">
+    <header class="plate-head"><h2 id="method-title">How the actor learns.</h2></header>
+    <a class="plate-image" href="assets/paper/method-overview.pdf" target="_blank" rel="noopener" aria-label="Open the original vector method PDF"><img src="assets/paper/method-overview.svg" width="1526" height="759" loading="lazy" decoding="async" alt="SFT teaches the actor when to mark a decision. During joint GRPO and OPSD training, only the teacher sees local guidance for that marked action."></a>
+  </div>
+</section>
+<section id="diagnostic" class="chapter" aria-label="When to rethink"></section>
+<section id="training-curves" class="chapter" aria-label="Training curves"></section>
+<section id="main-results" class="chapter paper-plate" aria-labelledby="scores-title">
+  <div class="plate-sheet">
+    <header class="plate-head"><h2 id="scores-title">Full results.</h2></header>
+    <section class="score-strip" aria-labelledby="score-context">
+      <h3 id="score-context">ReActOPSD vs. the best baseline <span>Qwen2.5-1.5B-Instruct</span></h3>
+      <dl class="score-list">
+        <div><dt>ALFWorld <span>Success rate</span></dt>
+          <dd><strong>+18.57<abbr title="percentage points">pp</abbr></strong><span class="score-pair">SDAR 72.14% <i aria-label="to">→</i> <b>90.71%</b></span></dd></div>
+        <div><dt>Search-QA <span>Avg. exact match</span></dt>
+          <dd><strong>+18.06<abbr title="percentage points">pp</abbr></strong><span class="score-pair">GRPO 17.83% <i aria-label="to">→</i> <b>35.89%</b></span></dd></div>
+        <div><dt>WebShop <span>Success rate</span></dt>
+          <dd><strong>+7.14<abbr title="percentage points">pp</abbr></strong><span class="score-pair">GRPO 64.29% <i aria-label="to">→</i> <b>71.43%</b></span></dd></div>
+      </dl>
+    </section>
+    <a class="plate-image" data-plate="main-results" href="assets/paper/main-results.png" aria-label="Explore the original results table"><img src="assets/paper/main-results.png" width="1708" height="937" loading="lazy" decoding="async" alt="Full paper results: both text backbones on ALFWorld, Search-QA and WebShop, followed by EmbodiedBench Navigation and GenEvolve-Bench."></a>
+  </div>
+</section>
+</main>
+<dialog id="paper-reader" aria-labelledby="reader-title">
+  <header class="reader-bar"><h2 id="reader-title">Paper figure</h2><div><button type="button" class="reader-scale" aria-pressed="false">Actual size</button><button class="reader-close" type="button" aria-label="Close figure">Close <span aria-hidden="true">×</span></button></div></header>
+  <div class="reader-view" tabindex="0" role="region" aria-label="Figure viewport"><img alt=""></div>
+</dialog>
+<footer><div class="shell foot"><div><strong>ReActOPSD</strong><p>When Teachers Follow Student Errors:<br>Restoring Action-Level Self-Distillation</p></div><a href="assets/film/preview.mp4" target="_blank" rel="noopener">Watch the film ↗</a><a href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Read the paper ↗</a><a href="#top" aria-label="Back to top">↑</a></div></footer>
+</body></html>

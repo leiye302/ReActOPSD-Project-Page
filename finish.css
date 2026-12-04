@@ -1,0 +1,22 @@
+/* One neutral typographic system for artwork, recordings and scientific figures. */
+#method h2,#diagnostic h2,#results h2{font-family:var(--display);font-style:normal;font-weight:665;letter-spacing:-.035em}
+#method button,#diagnostic button,#results button{font-family:var(--sans)}
+#method,#diagnostic,#results{font-family:var(--sans)}
+.gallery-pair.showing .picture::before{animation:gallery-light 13s ease-in-out infinite alternate}
+@keyframes gallery-light{from{transform:scale(1.01) translateX(-.8%)}to{transform:scale(1.13) translateX(1.7%)}}
+.gallery-pair .picture:hover .zoom-sign{background:#0072ec}
+html[data-motion=paused] .gallery-pair .picture::before{animation-play-state:paused}
+html[data-motion=paused] .reel-rule i{transition:none}
+@media(max-width:560px){.field h2 br{display:inline}.field h2 br::after{content:" "}}
+@media(max-width:440px){.g-controls{flex-wrap:wrap;row-gap:5px}.autobutton{flex-shrink:0;min-width:0}.tabrail button{padding:8px}.gallery-note{min-width:0}}
+@keyframes ink-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes surface-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .opening .o-type{animation:ink-in 1.05s cubic-bezier(.22,.62,.22,1) .32s both}
+  .topbar{animation:surface-in .78s ease .22s both}
+  .opening .flow-tools,.opening .intro-down{animation:surface-in .85s ease 4.8s both}
+  .opening:focus-within .flow-tools{animation:none}
+}
+.picture .underprint{position:absolute;inset:0;z-index:1;pointer-events:none;mask-image:linear-gradient(108deg,transparent calc(var(--print-front,-30%) - 15%),#000 calc(var(--print-front,-30%) + 15%));-webkit-mask-image:linear-gradient(108deg,transparent calc(var(--print-front,-30%) - 15%),#000 calc(var(--print-front,-30%) + 15%))}
+.gallery-pair.developed .underprint{visibility:hidden}.gallery-foot,.print-controls{display:flex;align-items:center}.gallery-foot{justify-content:space-between;gap:14px;margin-top:10px}.gallery-foot .reel-rule{margin:0}.print-controls{gap:9px;color:#586477;font:550 12px var(--sans)}.print-controls button{border:1px solid #b4c9e1;border-radius:100%;width:29px;height:29px;background:transparent;color:#176ed7;font-size:20px;line-height:1}.print-controls input{accent-color:#1678ed;width:clamp(62px,9vw,124px);height:4px}
+@media(prefers-reduced-motion:reduce){.picture .underprint{visibility:hidden}}

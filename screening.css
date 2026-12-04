@@ -1,0 +1,41 @@
+#studio{--scr-ice:#add4ff;--scr-dim:#afbac6;box-sizing:border-box;background:#0c1015;color:#f5f7f9;padding:clamp(56px,7.2vw,110px) 0;scroll-margin-top:62px;overflow:clip}
+#studio *{box-sizing:border-box}
+#studio .csc-inner{width:min(1344px,91vw);margin:0 auto}
+#studio .csc-head h2{font:650 clamp(44px,5.6vw,84px)/1.025 var(--display,Arial,sans-serif);letter-spacing:-.054em;color:#f5f6f9;margin:0}
+.csc-head h2 span{display:inline-block}
+.csc-projection{position:relative;touch-action:pan-y}
+.csc-pair{display:grid;isolation:isolate}
+.csc-diptych,.csc-originals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,.55vw,9px)}
+.csc-diptych{grid-area:1/1;background:#0c1015}
+#studio figure{margin:0;min-width:0}
+.csc-print{position:relative;height:clamp(265px,42vw,610px);background:#161b21;overflow:hidden}
+.csc-print img{position:absolute;inset:0;height:100%;width:100%;display:block;object-fit:contain}
+.csc-print .csc-plate{opacity:0;pointer-events:none;animation:csc-develop 1.4s cubic-bezier(.32,.08,.2,1) both;animation-play-state:paused}
+#studio.csc-lit .csc-plate{animation-play-state:running}
+@keyframes csc-develop{0%{opacity:.6}15%{opacity:.54}100%{opacity:0}}
+.csc-diptych figcaption{color:#e6ecf3;font:600 12px/1.3 var(--sans,Arial,sans-serif);padding:10px 0 0}
+.csc-diptych figure:last-child figcaption{color:var(--scr-ice)}
+.csc-caption,.csc-dialog header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.csc-caption{margin:clamp(15px,2vw,27px) 0 clamp(16px,1.85vw,25px)}
+#studio .csc-prompt{font:450 clamp(17px,1.5vw,23px)/1.35 var(--sans,Arial,sans-serif);color:#c2c9d2;letter-spacing:-.016em;margin:0}
+.csc-controls{display:flex;gap:6px}
+#studio button{font:inherit;cursor:pointer;touch-action:manipulation}
+#studio .csc-controls button,#studio .csc-close{width:41px;height:41px;border-radius:50%;border:1px solid #56616d;background:#172028;color:#f5f7f9;display:grid;place-items:center}
+#studio .csc-controls button:hover,#studio .csc-close:hover{color:#172028;background:var(--scr-ice);border-color:var(--scr-ice)}
+#studio .csc-controls button:disabled{opacity:.42;cursor:default}
+.csc-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;width:fit-content;max-width:100%;margin:clamp(19px,2.7vw,34px) auto 0}
+#studio .csc-frame{display:block;white-space:nowrap;padding:0 clamp(9px,1.2vw,18px);min-height:35px;text-align:center;border:1px solid transparent;border-radius:20px;background:transparent;color:#aeb7c3;font:550 13px/1.2 var(--sans,Arial,sans-serif)}
+#studio .csc-frame:hover{color:#fff}
+#studio .csc-frame[aria-pressed=true]{background:#253342;border-color:#53677e;color:#e5f1ff}
+.csc-dialog{box-sizing:border-box;width:min(1250px,96vw);padding:14px;max-height:94svh;overflow:auto;background:#121820;color:#f4f6f9;border:1px solid #61707d;border-radius:7px}
+.csc-dialog::backdrop{background:#090c11eb}
+.csc-dialog header{margin-bottom:10px}
+.csc-dialog header strong{font-size:17px}
+.csc-originals img{width:100%;height:min(70svh,750px);display:block;object-fit:contain}
+.csc-originals figcaption{padding-top:6px;text-align:center;font:550 12px var(--sans,Arial,sans-serif);color:var(--scr-ice)}
+.csc-originals figcaption a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#studio :where(button,a,[tabindex]):focus-visible{outline:2px solid var(--scr-ice);outline-offset:3px}
+.csc-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){#studio{padding:62px 0 56px}#studio .csc-inner{width:calc(100% - 32px)}#studio .csc-head h2{font-size:clamp(37px,9.4vw,58px)}.csc-print{height:clamp(150px,57vw,330px)}.csc-diptych figcaption{font-size:11px;padding-top:6px}.csc-caption{margin:14px 0 16px}#studio .csc-prompt{font-size:16px}.csc-controls{flex:none;gap:4px}#studio .csc-controls button{width:34px;height:34px}.csc-strip{gap:1px;margin-top:17px}#studio .csc-frame{font-size:11px;min-height:33px;padding:0 7px}.csc-originals img{height:min(56svh,64vw)}.csc-dialog{padding:8px}.csc-originals figcaption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#studio *,#studio *::after{transition:none!important;animation:none!important}.csc-print .csc-plate{opacity:0}}
+@media(max-width:480px){.csc-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}#studio .csc-frame{white-space:normal;padding:0 2px;min-height:37px;font-size:clamp(9px,2.55vw,11px);line-height:1.12}}
