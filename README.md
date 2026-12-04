@@ -4,7 +4,9 @@ Interactive project page for *When Teachers Follow Student Errors: Restoring Act
 
 [Visit the project page](https://leiye302.github.io/ReActOPSD-Project-Page/)
 
-After the benchmark overview, try Rethink in three miniature environments:
+The opening illustrates **reasoning-induced action lock-in**. After the benchmark overview, [see the evidence](https://leiye302.github.io/ReActOPSD-Project-Page/#action-lock-in) from Figure 2: in 149 of 200 ALFWorld decisions (74.5%), the mean absolute teacher–student log-probability gap on the sampled action was below 0.02 nat per action token. A separate fixed-state comparison shows how the chance of picking up a knife changes under correct, removed and wrong reasoning; these probabilities are not task success rates.
+
+Then try Rethink in three miniature environments:
 
 - [Library](https://leiye302.github.io/ReActOPSD-Project-Page/?task=library#demo): the robot chooses a red travel guide instead of the requested blue atlas. It can scan and band a book perfectly and still put the wrong one on hold.
 - [Glasshouse](https://leiye302.github.io/ReActOPSD-Project-Page/?task=glasshouse#demo): the robot chooses the sunny bench for two shade-loving ferns. A late intervention must move both pots, but the water they have already received still counts.

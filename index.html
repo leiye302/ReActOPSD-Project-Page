@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="ReActOPSD teaches agents to reconsider an action without discarding the reasoning that led to it. Explore the research and try the interactive demos.">
+<meta name="description" content="Wrong reasoning can lock both a student and its teacher into the wrong next action. See the evidence and try how ReActOPSD reconsiders the action without rewriting the reasoning.">
 <title>ReActOPSD — Rethinking the next action</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="page.css?v=10"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="wheel.css"><link rel="stylesheet" href="finish.css">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
 <link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><link rel="stylesheet" href="opening.css?v=6"><script defer src="plates.js"></script>
-<link rel="stylesheet" href="workshop.css?v=5">
+<link rel="stylesheet" href="workshop.css?v=5"><link rel="stylesheet" href="action-lock-in.css">
 <script defer src="scene-rig.js"></script><script defer src="scene-actor.js"></script><script defer src="scene-motion.js?v=5"></script>
 <script defer src="library-art.js?v=5"></script><script defer src="library-scene.js?v=4"></script>
 <script defer src="glasshouse-art.js?v=5"></script><script defer src="glasshouse-scene.js?v=4"></script>
@@ -19,13 +19,13 @@
 </head>
 <body><a class="skip" href="#results">Skip to results</a>
 <header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
-  <a href="#results">Five benchmarks</a><a href="#demo">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
+  <a href="#results">Five benchmarks</a><a href="#action-lock-in">Action lock-in</a><a href="#demo">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
 </div></div><button class="github-slot project-resource" type="button" disabled>GitHub <span aria-hidden="true">↗</span></button><a class="project-resource" href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section id="top" class="opening" aria-labelledby="opening-title">
   <div class="o-type">
     <h1 id="opening-title" class="hero-wordmark">ReActOPSD</h1>
-    <p class="hero-tagline">One thought. Two ways forward.</p>
+    <p class="hero-tagline">Wrong reasoning can <a class="lock-jump" href="#action-lock-in">lock in the next action</a>.</p>
     <p class="o-caption">The fridge is closed. The agent thinks it might need a key.</p>
   </div>
   <figure class="flow-stage" aria-label="One ALFWorld training example">
@@ -34,6 +34,34 @@
   </figure>
 </section>
 <section id="results" class="chapter" aria-label="Results"></section>
+<section id="action-lock-in" class="chapter" aria-labelledby="lock-title">
+  <div class="lock-sheet">
+    <h2 id="lock-title">When reasoning locks in the action.</h2>
+    <div class="lock-evidence">
+      <div class="lock-finding">
+        <p class="lock-stat"><strong>74.5<span>%</span></strong><span>149 of 200 ALFWorld decisions</span></p>
+        <p class="lock-reading">Even with extra guidance, the teacher scored the chosen action almost exactly as the student did: the mean absolute log-probability gap was below 0.02 nat per action token.</p>
+        <p class="lock-definition">Across all 200 decisions, the mean gap was 0.2340 on reasoning tokens but only 0.0346 on action tokens.</p>
+      </div>
+      <figure class="lock-case" aria-labelledby="lock-case-title">
+        <figcaption>
+          <h3 id="lock-case-title">Chance of picking up the knife</h3>
+          <p>The knife is on the counter, but the mistaken plan heads to the sink without it. Only the reasoning changes; the state and its 52 possible actions stay fixed.</p>
+        </figcaption>
+        <table class="lock-table">
+          <caption class="sr">Probability assigned to the reference action, take the knife from the counter, in one ALFWorld state.</caption>
+          <thead><tr><th scope="col">Reasoning</th><th scope="col">Student</th><th scope="col">Teacher</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Correct</th><td>96.63%<meter aria-hidden="true" min="0" max="100" value="96.63"></meter></td><td>97.02%<meter aria-hidden="true" min="0" max="100" value="97.02"></meter></td></tr>
+            <tr><th scope="row">Removed</th><td>22.11%<meter aria-hidden="true" min="0" max="100" value="22.11"></meter></td><td>59.14%<meter aria-hidden="true" min="0" max="100" value="59.14"></meter></td></tr>
+            <tr><th scope="row">Wrong</th><td>0.82%<meter aria-hidden="true" min="0" max="100" value="0.82"></meter></td><td>3.53%<meter aria-hidden="true" min="0" max="100" value="3.53"></meter></td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+    <p class="lock-source"><a href="assets/paper/ReActOPSD.pdf#page=3" target="_blank" rel="noopener">Figure 2 in the paper <span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
 <span id="demo" class="section-alias" aria-hidden="true"></span>
 <section id="kitchen" class="chapter" aria-labelledby="kitchen-title">
   <div class="kitchen-sheet">
@@ -74,8 +102,11 @@
 <section id="studio" class="chapter" aria-label="Image generation"></section>
 <section id="method" class="chapter paper-plate" aria-labelledby="method-title">
   <div class="plate-sheet">
-    <header class="plate-head"><h2 id="method-title">How the actor learns.</h2></header>
+    <header class="plate-head"><h2 id="method-title">How the actor learns.</h2>
+      <p class="lock-method">The actor keeps its reasoning and learns when to emit <code>&lt;RETHINK&gt;</code> before acting.</p>
+    </header>
     <a class="plate-image" href="assets/paper/method-overview.pdf" target="_blank" rel="noopener" aria-label="Open the original vector method PDF"><img src="assets/paper/method-overview.svg" width="1526" height="759" loading="lazy" decoding="async" alt="SFT teaches the actor when to mark a decision. During joint GRPO and OPSD training, only the teacher sees local guidance for that marked action."></a>
+    <p class="lock-recovery">Given the same wrong reasoning for each of 100 ALFWorld decisions and no external hints, <strong>ReActOPSD</strong> chose an appropriate next action <a href="assets/paper/ReActOPSD.pdf#page=8" target="_blank" rel="noopener">53% of the time, versus 27% for GRPO+OPSD</a>.</p>
   </div>
 </section>
 <section id="diagnostic" class="chapter" aria-label="When to rethink"></section>
