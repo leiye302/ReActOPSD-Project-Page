@@ -11,27 +11,37 @@
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
 <link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><link rel="stylesheet" href="opening.css?v=6"><script defer src="plates.js"></script>
-<link rel="stylesheet" href="workshop.css?v=5"><link rel="stylesheet" href="action-lock-in.css">
+<link rel="stylesheet" href="workshop.css?v=5"><link rel="stylesheet" href="action-lock-in.css?v=2">
 <script defer src="scene-rig.js"></script><script defer src="scene-actor.js"></script><script defer src="scene-motion.js?v=5"></script>
 <script defer src="library-art.js?v=5"></script><script defer src="library-scene.js?v=4"></script>
 <script defer src="glasshouse-art.js?v=5"></script><script defer src="glasshouse-scene.js?v=4"></script>
 <script defer src="print-art.js"></script><script defer src="print-scene.js"></script><script defer src="workshop.js"></script>
 </head>
-<body><a class="skip" href="#results">Skip to results</a>
+<body><a class="skip" href="#approach">Skip to how ReActOPSD works</a>
 <header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
-  <a href="#results">Five benchmarks</a><a href="#action-lock-in">Action lock-in</a><a href="#demo">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
+  <a href="#approach">How it works</a><a href="#results">Five benchmarks</a><a href="#action-lock-in">Action lock-in</a><a href="#method">Training pipeline</a><a href="#demo">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
 </div></div><button class="github-slot project-resource" type="button" disabled>GitHub <span aria-hidden="true">↗</span></button><a class="project-resource" href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section id="top" class="opening" aria-labelledby="opening-title">
   <div class="o-type">
     <h1 id="opening-title" class="hero-wordmark">ReActOPSD</h1>
-    <p class="hero-tagline">Wrong reasoning can <a class="lock-jump" href="#action-lock-in">lock in the next action</a>.</p>
+    <p class="hero-tagline">One thought. Two ways forward.</p>
     <p class="o-caption">The fridge is closed. The agent thinks it might need a key.</p>
   </div>
   <figure class="flow-stage" aria-label="One ALFWorld training example">
     <canvas id="route-art" aria-hidden="true"></canvas>
     <figcaption class="fork-output"><p class="fork-original"><span class="sr">Sampled action: </span>Go to the cabinet.</p><p class="fork-rethink"><span class="sr">Correction target: </span>Rethink <span aria-hidden="true">→</span> Open the fridge.</p></figcaption>
   </figure>
+</section>
+<section id="approach" class="chapter" aria-labelledby="approach-title">
+  <div class="approach-sheet">
+    <h2 id="approach-title">Keep the reasoning.<br>Change the action.</h2>
+    <div class="approach-copy">
+      <p><strong>ReActOPSD</strong> teaches the agent when to emit <code>&lt;RETHINK&gt;</code> and which action to take next. The thought about a key stays, but the agent can open the fridge instead of searching the cabinet.</p>
+      <p>Only the teacher sees hindsight hints during training. At test time, the agent decides on its own.</p>
+      <a href="#method">See the training pipeline <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
 </section>
 <section id="results" class="chapter" aria-label="Results"></section>
 <section id="action-lock-in" class="chapter" aria-labelledby="lock-title">
@@ -60,6 +70,15 @@
       </figure>
     </div>
     <p class="lock-source"><a href="assets/paper/ReActOPSD.pdf#page=3" target="_blank" rel="noopener">Figure 2 in the paper <span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+<section id="method" class="chapter paper-plate" aria-labelledby="method-title">
+  <div class="plate-sheet">
+    <header class="plate-head"><h2 id="method-title">How the actor learns.</h2>
+      <p class="lock-method">First, the actor learns when to mark a decision and what action should follow. Then it acts on its own; after each rollout, the teacher gets local hints for the decisions the actor marked.</p>
+    </header>
+    <a class="plate-image" href="assets/paper/method-overview.pdf" target="_blank" rel="noopener" aria-label="Open the original vector method PDF"><img src="assets/paper/method-overview.svg" width="1526" height="759" loading="lazy" decoding="async" alt="SFT teaches the actor when to mark a decision. During joint GRPO and OPSD training, only the teacher sees local guidance for that marked action."></a>
+    <p class="lock-recovery">Given the same wrong reasoning for each of 100 ALFWorld decisions and no external hints, <strong>ReActOPSD</strong> chose an appropriate next action <a href="assets/paper/ReActOPSD.pdf#page=8" target="_blank" rel="noopener">53% of the time, versus 27% for GRPO+OPSD</a>.</p>
   </div>
 </section>
 <span id="demo" class="section-alias" aria-hidden="true"></span>
@@ -100,15 +119,6 @@
 <section id="field" class="chapter" aria-label="Household actions"></section>
 <span id="screening" class="section-alias" aria-hidden="true"></span>
 <section id="studio" class="chapter" aria-label="Image generation"></section>
-<section id="method" class="chapter paper-plate" aria-labelledby="method-title">
-  <div class="plate-sheet">
-    <header class="plate-head"><h2 id="method-title">How the actor learns.</h2>
-      <p class="lock-method">The actor keeps its reasoning and learns when to emit <code>&lt;RETHINK&gt;</code> before acting.</p>
-    </header>
-    <a class="plate-image" href="assets/paper/method-overview.pdf" target="_blank" rel="noopener" aria-label="Open the original vector method PDF"><img src="assets/paper/method-overview.svg" width="1526" height="759" loading="lazy" decoding="async" alt="SFT teaches the actor when to mark a decision. During joint GRPO and OPSD training, only the teacher sees local guidance for that marked action."></a>
-    <p class="lock-recovery">Given the same wrong reasoning for each of 100 ALFWorld decisions and no external hints, <strong>ReActOPSD</strong> chose an appropriate next action <a href="assets/paper/ReActOPSD.pdf#page=8" target="_blank" rel="noopener">53% of the time, versus 27% for GRPO+OPSD</a>.</p>
-  </div>
-</section>
 <section id="diagnostic" class="chapter" aria-label="When to rethink"></section>
 <section id="training-curves" class="chapter" aria-label="Training curves"></section>
 <section id="main-results" class="chapter paper-plate" aria-labelledby="scores-title">

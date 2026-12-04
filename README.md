@@ -4,7 +4,9 @@ Interactive project page for *When Teachers Follow Student Errors: Restoring Act
 
 [Visit the project page](https://leiye302.github.io/ReActOPSD-Project-Page/)
 
-The opening illustrates **reasoning-induced action lock-in**. After the benchmark overview, [see the evidence](https://leiye302.github.io/ReActOPSD-Project-Page/#action-lock-in) from Figure 2: in 149 of 200 ALFWorld decisions (74.5%), the mean absolute teacher–student log-probability gap on the sampled action was below 0.02 nat per action token. A separate fixed-state comparison shows how the chance of picking up a knife changes under correct, removed and wrong reasoning; these probabilities are not task success rates.
+The opening follows one thought about a closed fridge to two possible actions. [How ReActOPSD works](https://leiye302.github.io/ReActOPSD-Project-Page/#approach) explains what changes at that fork: the agent keeps its reasoning and learns when to emit `<RETHINK>` and which action to take next. Hindsight hints are for the teacher during training, not the agent at test time.
+
+After the benchmark overview, [see the evidence](https://leiye302.github.io/ReActOPSD-Project-Page/#action-lock-in) from Figure 2: in 149 of 200 ALFWorld decisions (74.5%), the mean absolute teacher–student log-probability gap on the sampled action was below 0.02 nat per action token. A separate fixed-state comparison shows how the chance of picking up a knife changes under correct, removed and wrong reasoning; these probabilities are not task success rates. The [training pipeline](https://leiye302.github.io/ReActOPSD-Project-Page/#method) follows before the demos.
 
 Then try Rethink in three miniature environments:
 
@@ -16,7 +18,7 @@ Press **Rethink** while the robot works or after it fails. The simulation keeps 
 
 In each scene, a pin marks the first wrong choice on the book, irrigation selector or ink well itself. The caption remembers when it happened, even after correction. Intervene before that choice and no mistake is recorded.
 
-The household before/after examples and paired GenEvolve image comparisons follow. The method diagram, reconsideration heatmaps, training curves and full benchmark table complete the page.
+The household before/after examples and paired GenEvolve image comparisons follow. Reconsideration heatmaps, training curves and the full benchmark table complete the page.
 
 ## Run locally
 

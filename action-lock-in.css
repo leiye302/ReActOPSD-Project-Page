@@ -1,12 +1,27 @@
-/* The opening links the illustrated fork to the measured, fixed-state comparison. */
-.opening .lock-jump {
-  text-decoration: underline;
-  text-decoration-color: #a9bfd9;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .16em;
-}
-.opening .lock-jump:hover, .opening .lock-jump:focus-visible { color: var(--wordmark-blue); }
 #chapters-menu { max-height: calc(100dvh - 74px); overflow-y: auto; }
+
+/* A short explanation under the silk; the full training figure follows the evidence. */
+#approach { background: #fff; scroll-margin-top: 0; padding-top: clamp(72px, 6vw, 92px); }
+.approach-sheet {
+  width: min(1160px, 90vw); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start; gap: clamp(32px, 5.4vw, 86px);
+  padding-bottom: clamp(32px, 3.6vw, 55px); border-bottom: 1px solid #d8dfe6;
+}
+.approach-sheet h2 {
+  color: #20262c; font: 640 clamp(32px, 3.6vw, 55px)/1.05 var(--display); letter-spacing: -.043em;
+}
+.approach-copy { color: #344151; font: 450 clamp(16px, 1.28vw, 20px)/1.48 var(--sans); }
+.approach-copy strong { color: var(--wordmark-blue); font-weight: 640; }
+.approach-copy code { color: #21568a; font: 600 .92em var(--sans); white-space: nowrap; }
+.approach-copy p + p { margin-top: .6em; }
+.approach-copy a {
+  display: inline-block; margin-top: .85em; padding-block: .15em; color: #21568a;
+  font: 550 .91em/1.4 var(--sans); text-decoration: underline; text-underline-offset: .18em;
+  text-decoration-color: #9bb0c2;
+}
+.approach-copy a:hover { color: var(--wordmark-blue); text-decoration-color: currentColor; }
+.approach-copy a span { margin-left: .15em; }
 
 #action-lock-in {
   background: #f5f8fc;
@@ -66,10 +81,11 @@
 .lock-source a, .lock-recovery a { color: #1e537f; text-decoration: underline; text-decoration-color: #9bb0c2; text-underline-offset: .18em; }
 .lock-source a:hover, .lock-recovery a:hover { color: var(--wordmark-blue); text-decoration-color: currentColor; }
 .lock-method, .lock-recovery { margin: 16px auto 0; color: #475665; font: 460 clamp(16px, 1.3vw, 19px)/1.5 var(--sans); text-wrap: pretty; }
-.lock-method code { color: #21568a; font: 570 .93em var(--sans); }
+.lock-method { max-width: 69ch; }
 .lock-recovery { max-width: 70ch; text-align: center; }
 .lock-recovery strong { color: var(--wordmark-blue); font-weight: 620; }
 @media (max-width: 740px) {
+  .approach-sheet { width: calc(100% - 38px); grid-template-columns: 1fr; gap: 16px; }
   .lock-sheet { width: calc(100% - 38px); }
   .lock-evidence { grid-template-columns: 1fr; gap: 30px; }
   .lock-case { border-top: 1px solid #cbd6e2; padding-top: 24px; }
