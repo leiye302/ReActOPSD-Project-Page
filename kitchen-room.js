@@ -238,18 +238,95 @@
       curve(c,[x,y],[x+dx*.25,y+dy*.21],[x+dx*.6,y+dy*.63],[x+dx*.83,y+dy*.85],'rgba(211,214,160,.5)',.8);
     });
   }
+  function sensorPad(c) {
+    const {x,z}=window.KitchenDoor.sensor;
+    // Inset, nonslip pressure plate for the powered door, clear of its swing.
+    // The curved contact marks are etched into the surface, not screen labels.
+    const plane = (y,w,d) => [
+      [x-w,y,z-d],[x+w,y,z-d],[x+w,y,z+d],[x-w,y,z+d]
+    ];
+    shadow(c,x+.025,.004,z+.015,42,9,.17);
+    face(c,plane(.016,.36,.24),'#838e87');
+    face(c,plane(.026,.35,.229),'#b8c1b8');
+    face(c,plane(.028,.32,.198),'#889b93');
+    line(c,[x-.27,.033,z+.162],[x+.27,.033,z+.162],'#c4e3d8',1.5);
+    for(let i=0;i<3;i++){
+      const xx=x-.17+i*.12;
+      line(c,[xx,.031,z-.07],[xx+.05,.031,z+.04],'#6f837d',1.15);
+    }
+  }
+  function drawServiceBase(c) {
+    c.save();
+    // A low fluted stoneware fruit saucer and a separate glazed serving plate.
+    const [cx,cy]=project(.65,1.53,.88);
+    shadow(c,.65,1.525,.9,33,9,.21);
+    oval(c,cx,cy+1,28,8.4,'#9d8160',-.025);
+    oval(c,cx,cy-1,29,8.1,'#ccae86',-.025);
+    oval(c,cx,cy-1.8,26.3,6.3,gradient(c,[cx,cy-7],[cx,cy+5],[0,'#b3936a'],[.58,'#dec29a'],[1,'#edd4ac']),-.025);
+    for(let i=0;i<13;i++){
+      const a=(i+.3)*Math.PI/13;
+      const u=cx+Math.cos(a)*27.6, v=cy+Math.sin(a)*7.8;
+      curve(c,[u,v],[u+.4,v-.45],[u-.6,v-1],[u-.9,v-1.5],'rgba(127,96,63,.41)',.7);
+    }
+    const [px,py]=project(1.70,1.556,.85);
+    shadow(c,1.7,1.552,.88,37,10,.29);
+    oval(c,px,py+.6,32,9.2,'#8c9891',-.045);
+    oval(c,px,py-1.6,33,9.2,gradient(c,[px-10,py-10],[px+14,py+7],[0,'#fbfaf1'],[.62,'#e7ece2'],[1,'#b9c7c2']),-.045);
+    c.beginPath();c.ellipse(px,py-1.8,29.9,7.5,-.045,0,Math.PI*2);
+    c.strokeStyle='#6d9491';c.lineWidth=1.15;c.stroke();
+    oval(c,px,py-1.45,23,5.8,'#d7e2d9',-.045);
+    oval(c,px+.6,py-.85,21.8,5,gradient(c,[px-15,py-5],[px+9,py+5],[0,'#edf0e6'],[1,'#dce6dd']),-.045);
+    c.restore();
+  }
+  function drawWater(c,s) {
+    const amount=s.water; if(!(amount>.01))return;
+    const t=s.pose.t;
+    const [fx,fy]=project(3.24,1.53,.08);
+    const x=fx-19,y=fy-12, hitX=x-1.9, hitY=y+33;
+    c.save();c.globalAlpha*=Math.min(1,amount);c.lineCap='round';
+    const w=.28*Math.sin(t*15);
+    curve(c,[x,y],[x-.6,y+9],[hitX+w,hitY-9],[hitX,hitY],'rgba(100,158,175,.74)',3.0);
+    curve(c,[x-.5,y+.2],[x-.35,y+9],[hitX+w-.5,hitY-7],[hitX-.45,hitY],'rgba(226,249,250,.94)',1.2);
+    // Highlights move down with the stream. Ripples stay clipped to the sink.
+    for(let i=0;i<3;i++){
+      const f=(t*1.28+i/3)%1;
+      const tx=x-1.9*f,ty=y+32*f;
+      oval(c,tx+.7,ty,1.15,1.8,'rgba(232,251,252,.92)');
+    }
+    c.beginPath();
+    [[2.74,1.53,.25],[3.7,1.53,.25],[3.7,1.53,.84],[2.74,1.53,.84]].map(point)
+      .forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));
+    c.closePath();c.clip();
+    for(let i=0;i<2;i++){
+      const f=(t*.93+i/2)%1;
+      c.beginPath();c.ellipse(hitX,hitY,3+11*f,1.1+3.7*f,.08,0,Math.PI*2);
+      c.lineWidth=1;c.strokeStyle='rgba(221,247,248,'+(.83*(1-f))+')';c.stroke();
+    }
+    c.restore();
+  }
+  function drawCooling(c,s) {
+    if(!(s.coolProgress>0&&s.coolProgress<1&&s.door<.005&&s.appleAt==='fridge'))return;
+    const {top,bottom,width,thickness,point:P}=window.KitchenDoor.geometry(s.door);
+    // Illuminate the fridge's physical indicator, only while cooling with the door shut.
+    panel(c,P(width,top,thickness),P(0,top,thickness),P(width,bottom,thickness),154,192,()=>{
+      const glow=.78+.17*Math.sin(s.pose.t*4.2);
+      rounded(c,111.6,14.2,24,9.3,3.8,'#779c9d');
+      rounded(c,112.8,15.1,21.5,7.1,2.5,'#547a80');
+      for(let i=0;i<3;i++){
+        const lit=i/3<=s.coolProgress;
+        rounded(c,115+i*5.8,17.0,4.3,2.7,.9,lit?'rgba(198,247,249,'+glow+')':'#6c9192');
+      }
+    });
+  }
   function drawBase(c) {
     c.save(); c.lineJoin='round';c.lineCap='round';
-    floor(c);walls(c);windowPane(c);cabinetry(c);fridge(c);figTree(c);
+    floor(c);sensorPad(c);walls(c);windowPane(c);cabinetry(c);fridge(c);figTree(c);
     c.restore();
   }
   function drawDoor(c, openFraction=0) {
-    const t=Math.max(0,Math.min(1,openFraction)), a=t*Math.PI*.78;
-    const hingeX=6.63, hingeZ=1.195, w=1.73, top=2.99, bottom=.145;
-    // Local u goes from hinge to handle; v is the panel's exterior thickness.
-    const P=(u,y,v=0)=>[hingeX-u*Math.cos(a)+v*Math.sin(a),y,hingeZ+u*Math.sin(a)+v*Math.cos(a)];
+    const {angle:a,width:w,top,bottom,thickness,point:P}=window.KitchenDoor.geometry(openFraction);
     const b0=P(0,bottom),bt=P(0,top),bf=P(w,bottom),tf=P(w,top);
-    const thickness=.087, bt2=P(0,top,thickness),tf2=P(w,top,thickness);
+    const bt2=P(0,top,thickness),tf2=P(w,top,thickness);
     c.save();c.lineCap='round';c.lineJoin='round';
     const frontVisible=89*Math.cos(a)+43*Math.sin(a)>0;
     if (!frontVisible) {
@@ -278,5 +355,5 @@
     else face(c,[tf,tf2,P(w,bottom,thickness),bf],frontVisible?'#a7b6ab':'#b4c1b6');
     c.restore();
   }
-  window.KitchenRoom = { project, drawBase, drawDoor };
+  window.KitchenRoom = {project,drawBase,drawDoor,drawServiceBase,drawWater,drawCooling};
 })();

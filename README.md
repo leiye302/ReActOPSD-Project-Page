@@ -4,7 +4,9 @@ Interactive project page for *When Teachers Follow Student Errors: Restoring Act
 
 [Visit the project page](https://leiye302.github.io/ReActOPSD-Project-Page/)
 
-After the opening and benchmark overview, [try Rethink in a miniature kitchen](https://leiye302.github.io/ReActOPSD-Project-Page/#kitchen). Watch the agent misplace the apple, or intervene before it does. Its next actions depend on its current position, the apple and the fridge door. This is an original, scripted illustration of an ALFWorld-style task, not a model rollout or an evaluation result. It runs entirely in the browser.
+After the benchmark overview, [try Rethink in a miniature kitchen](https://leiye302.github.io/ReActOPSD-Project-Page/#kitchen). In **Meal prep**, the agent washes an apple but serves it warm. Intervene while it works or after it fails: it keeps the progress it has made, chills the fruit behind a closed fridge door, then retrieves it and serves it cold. The [quick task](https://leiye302.github.io/ReActOPSD-Project-Page/?task=quick#kitchen) is still available. Switching tasks preserves each episode.
+
+These original, scripted ALFWorld-style scenarios illustrate action correction; they are not recorded benchmark episodes or live model inference. Both run entirely in the browser. The robot uses a hands-free floor sensor beside the fridge, outside the sweep of the door.
 
 The household before/after examples and paired GenEvolve image comparisons follow. The method diagram, reconsideration heatmaps, training curves and full benchmark table complete the page.
 

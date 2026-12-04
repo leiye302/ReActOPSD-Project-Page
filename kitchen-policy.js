@@ -12,16 +12,62 @@
   const shift = (x, z, action) => ({type:'walk', x, z, sideways:true, action});
   const face = (action, angle = pi) => ({type:'face', angle, action});
   const pass = (to, duration, action) => ({type:'pass', to, duration, action});
-  const door = (to, duration, action) => ({type:'door', to, duration, action});
+  // A shared locomotion controller for both episodes. Only reset the velocity
+  // when starting over; changing the plan retains the agent's physical momentum.
+  function motor(pose) {
+    let vx=0, vz=0;
+    function reset() { vx=0; vz=0; }
+    function steer(angle,dt) {
+      const d=deltaAngle(pose.yaw,angle);
+      pose.yaw+=Math.sign(d)*Math.min(Math.abs(d)*-Math.expm1(-8*dt),4.65*dt);
+    }
+    function tick(dt,a,holding) {
+      pose.t+=dt;
+      let tx=0, tz=0, reach=a?.reach ?? 0, look=a?.look ?? 0;
+      if (a) {
+        if (a.type==='walk') {
+          const dx=a.x-pose.x, dz=a.z-pose.z, dist=Math.hypot(dx,dz);
+          if (dist>.016) {
+            const angle=Math.atan2(dx,dz);
+            steer(a.sideways?pi:angle,dt);
+            const alignment=a.sideways?1:Math.max(0,Math.cos(deltaAngle(pose.yaw,angle)));
+            const speed=Math.min(1.62,dist*3.6)*(.12+.88*alignment);
+            tx=speed*dx/dist; tz=speed*dz/dist;
+          }
+          pose.mode=holding?'carry':'walk'; look=.12;
+        } else if (a.type==='face') {
+          steer(a.angle,dt);
+        } else if (a.type==='pass') {
+          pose.mode='reach'; reach=1; look=.4;
+        } else if (a.type==='door') {
+          pose.mode=holding?'carry':'idle';
+        } else {
+          pose.mode=a.mode ?? (holding?'carry':'idle');
+        }
+      }
+      vx=decay(vx,tx,10,dt); vz=decay(vz,tz,10,dt);
+      pose.x+=vx*dt; pose.z+=vz*dt;
+      const speed=Math.hypot(vx,vz);
+      pose.stride=decay(pose.stride,Math.min(1,speed/1.5),9,dt);
+      pose.gait+=speed*dt*5.6;
+      pose.reach=decay(pose.reach,reach,9,dt);
+      pose.look=decay(pose.look,look,7,dt);
+      if (a?.type==='walk') return Math.hypot(pose.x-a.x,pose.z-a.z)<.025 && speed<.10;
+      if (a?.type==='face') return Math.abs(deltaAngle(pose.yaw,a.angle))<.04;
+      return false;
+    }
+    return {reset,tick};
+  }
 
   function create(handFn) {
     const pose = {}, pos = [0, 0, 0], state = {pose, applePos:pos};
-    let todo, motion, vx, vz;
+    const locomotion=motor(pose);
+    let todo, motion;
     function copy(a) { for (let k = 0; k < 3; k++) pos[k] = a[k]; }
     function reset() {
       Object.assign(pose, {x:3.4, z:3.4, yaw:-0.28, gait:0, stride:0, reach:0, look:0, t:0, mode:'carry'});
       Object.assign(state, {door:0, appleAt:'hand', phase:'running', action:'Carrying the apple.'});
-      vx = vz = 0;
+      locomotion.reset();
       motion = null;
       copy(handFn(pose));
       todo = [
@@ -57,19 +103,12 @@
         todo = [];
       }
       todo.push(
-        walk(fridge[0], dockZ, 'Carrying the apple to the fridge.'),
-        face('Facing the fridge.'),
-        door(1, .95, 'Opening the fridge.'),
+        ...window.KitchenDoor.open(),
         idle(.32, 'Reaching for the shelf.', 1, 'reach'),
         pass('fridge', .62, 'Putting the apple on the shelf.'),
         shift(fridge[0] - .56, dockZ + .22, 'The apple is on the shelf.'),
         idle(.38, 'The apple is on the shelf.'),
-        // The open panel swings out to the right. Approach its inner face,
-        // push it and let the closing momentum carry it home.
-        walk(6.34, 1.93, 'Reaching for the open door.'),
-        face('Reaching for the open door.', 2.13),
-        idle(.26, 'Reaching for the open door.', 1, 'reach'),
-        door(0, .95, 'Closing the fridge.')
+        ...window.KitchenDoor.close()
       );
       return true;
     }
@@ -92,52 +131,15 @@
         state.appleAt = 'transit';
       } else if (a.type === 'door') a.from = state.door;
     }
-    function steer(angle, dt) {
-      const d = deltaAngle(pose.yaw, angle);
-      pose.yaw += Math.sign(d) * Math.min(Math.abs(d) * -Math.expm1(-8 * dt), 4.65 * dt);
-    }
     function tick(dt) {
-      pose.t += dt;
       if (!motion && (state.phase === 'running' || state.phase === 'correcting')) begin();
       const a = motion;
-      let tx = 0, tz = 0, reach = 0, look = 0;
-      if (a) {
-        a.elapsed += dt;
-        if (a.type === 'walk') {
-          const dx = a.x - pose.x, dz = a.z - pose.z, dist = Math.hypot(dx, dz);
-          if (dist > .016) {
-            const angle = Math.atan2(dx, dz);
-            steer(a.sideways ? pi : angle, dt);
-            const alignment = a.sideways ? 1 : Math.max(0, Math.cos(deltaAngle(pose.yaw, angle)));
-            const speed = Math.min(1.62, dist * 3.6) * (.12 + .88 * alignment);
-            tx = speed * dx / dist; tz = speed * dz / dist;
-          }
-          pose.mode = state.appleAt === 'hand' ? 'carry' : 'walk';
-          look = .12;
-        } else if (a.type === 'face') {
-          steer(a.angle, dt);
-        } else if (a.type === 'pose') {
-          pose.mode = a.mode;
-          reach = a.reach;
-        } else if (a.type === 'pass') {
-          pose.mode = 'reach'; reach = 1; look = .4;
-        } else if (a.type === 'door') {
-          pose.mode = 'reach'; reach = a.to ? .30 : Math.max(0, 1 - a.elapsed / .76);
-        }
-      }
-      vx = decay(vx, tx, 10, dt); vz = decay(vz, tz, 10, dt);
-      pose.x += vx * dt; pose.z += vz * dt;
-      const speed = Math.hypot(vx, vz);
-      pose.stride = decay(pose.stride, Math.min(1, speed / 1.5), 9, dt);
-      pose.gait += speed * dt * 5.6;
-      pose.reach = decay(pose.reach, reach, 9, dt);
-      pose.look = decay(pose.look, look, 7, dt);
+      if (a) a.elapsed+=dt;
+      const settled=locomotion.tick(dt,a,state.appleAt==='hand');
       if (state.appleAt === 'hand') copy(handFn(pose));
       if (!a) return;
-      if (a.type === 'walk') {
-        if (Math.hypot(pose.x - a.x, pose.z - a.z) < .025 && speed < .10) motion = null;
-      } else if (a.type === 'face') {
-        if (Math.abs(deltaAngle(pose.yaw, a.angle)) < .04) motion = null;
+      if (a.type === 'walk' || a.type === 'face') {
+        if (settled) motion = null;
       } else {
         const f = Math.min(1, a.elapsed / a.duration), u = smooth(f);
         if (a.type === 'door') {
@@ -162,5 +164,5 @@
     reset();
     return {state, step, rethink, reset};
   }
-  window.KitchenPolicy = {create};
+  window.KitchenPolicy = {create,motor};
 })();

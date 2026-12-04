@@ -8,6 +8,18 @@
 .kitchen-head { margin: 0 0 clamp(21px, 2.8vw, 38px); }
 .kitchen-kicker { font: 570 14px/1.4 var(--sans); color: #465f66; }
 .kitchen-kicker span { color: #92a0a0; margin-inline: .35em; }
+.kitchen-topline { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin-bottom:12px; }
+.kitchen-tasks { display:inline-flex; padding:3px; background:#e7ebe6; border-radius:24px; }
+.kitchen-tasks button { min-height:36px; padding:6px 15px; border:0; border-radius:20px; color:#495356; background:transparent; font:550 14px/1.2 var(--sans); }
+.kitchen-tasks button[aria-pressed="true"] { color:#162d40; background:white; box-shadow:0 1px 3px #22353125; }
+.kitchen-tasks button:focus-visible { position:relative; }
+.kitchen-readout { min-width:0; }
+.kitchen-steps { display:flex; align-items:baseline; gap:0; margin:0 0 .35em; padding:0; list-style:none; font:600 13px/1.3 var(--sans); color:#64716e; }
+.kitchen-steps[hidden] { display:none; }
+.kitchen-steps li+li::before { content:'›'; color:#88938e; padding:0 .6em; }
+.kitchen-steps li[aria-current="step"] { color:#0759c3; }
+.kitchen-steps li[data-done="true"] { color:#196b50; }
+.kitchen-steps li[data-done="true"]::after { content:' ✓'; }
 #kitchen-title { margin: 9px 0; font: 650 clamp(35px, 5vw, 78px)/1.04 var(--display); letter-spacing: -.049em; text-wrap: balance; }
 .kitchen-intro { font: 420 clamp(15px, 1.4vw, 20px)/1.45 var(--sans); letter-spacing: -.015em; color: #535c5e; }
 .kitchen-intro strong { font-weight: 600; color: #313c42; }
