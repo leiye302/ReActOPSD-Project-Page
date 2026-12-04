@@ -8,6 +8,8 @@
   const action = document.querySelector('#kitchen-action');
   const tasks = [...section.querySelectorAll('.kitchen-tasks button')];
   const steps = section.querySelector('.kitchen-steps');
+  const pin = stage.querySelector('.decision-pin'), pinLabel = pin.firstElementChild;
+  const note = section.querySelector('.decision-note');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {KitchenRoom:room, KitchenActor:actor, KitchenDoor:door, KitchenPolicy:quick, KitchenService:service} = window;
   if (!room || !actor || !door || !quick || !service) return;
@@ -16,8 +18,8 @@
   const scenes = {
     quick: {policy:quick, setting:'Kitchen', title:'Put the apple in the fridge.', intro:'The agent heads for the counter instead.', alt:'A robot carries an apple to a counter or a fridge.', labels:[]},
     service: {policy:service, setting:'Kitchen', title:'Rinse, chill, then serve.', intro:'The agent rinses the apple but forgets to chill it.', alt:'A robot prepares an apple in a kitchen with a sink, a fridge and a serving plate.', labels:['Rinse','Chill','Serve']},
-    library: {policy:window.LibraryEpisode, setting:'Circulation desk', title:'Prepare the blue atlas for pickup.', intro:'The agent takes the red guide and processes it as if it were the atlas.', alt:'A library robot chooses between a red guide and a blue atlas, scans a book, bands it and takes it to the pickup desk.', labels:['Atlas','Scan','Band','Pickup']},
-    glasshouse: {policy:window.GlasshouseEpisode, setting:'Glasshouse', title:'Set both ferns in the shade.', intro:'Both ferns need shade and water. The agent chooses the sunny bench.', alt:'A greenhouse robot moves two potted ferns between the nursery, a sunny bench and a shaded bench, and waters them.', labels:['Lace fern','Sword fern','Water both']}
+    library: {policy:window.LibraryEpisode, setting:'Circulation desk', title:'Prepare the blue atlas for pickup.', intro:'Scan the book, fit its band, then deliver it.', alt:'A library robot chooses between a red guide and a blue atlas, scans a book, bands it and takes it to the pickup desk.', labels:['Atlas','Scan','Band','Pickup'], pinAt:s=>s.books.guide.pos},
+    glasshouse: {policy:window.GlasshouseEpisode, setting:'Glasshouse', title:'Set both ferns in the shade.', intro:'Move the pots, then water each fern.', alt:'A greenhouse robot moves two potted ferns between the nursery, a sunny bench and a shaded bench, and waters them.', labels:['Lace fern','Sword fern','Water both'], pinAt:()=>[6.58,1.03,1.21]}
   };
   const episodes = new Map();
   let task, scene, world, s;
@@ -38,7 +40,8 @@
   }
   let paintedDoor = -1, wasCooling = false, lastAction, lastPhase, lastMilestones;
   let visible = false, framed = false, ticket = 0, lastTime = null;
-  let scale = 1, left = 0, top = 0;
+  let scale = 1, left = 0, top = 0, pixelsX = 1, pixelsY = 1;
+  let lastEvent, lastPinPosition;
 
   function clear(ctx) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -52,7 +55,8 @@
     const pw = Math.round(w*dpr), ph = Math.round(h*dpr);
     if (!force && framed && pw === canvas.width && ph === canvas.height) return;
     for (const el of [...layers, canvas]) { el.width = pw; el.height = ph; }
-    scale = Math.min(pw/985, ph/525);
+    pixelsX = pw/w; pixelsY = ph/h;
+    scale = scene.pinAt && w>650 ? Math.min(pw/1015, ph/555) : Math.min(pw/985, ph/525);
     left = (pw-1000*scale)/2; top = (ph-520*scale)/2;
     clear(base);
     if (scene.policy.drawBase) scene.policy.drawBase(base);
@@ -83,6 +87,28 @@
     actor.draw(bodyLayer, s.pose);
     if (!behind) actor.apple(fruitLayer, s.applePos);
   }
+  function paintDecision() {
+    const event = s.firstMistake || null;
+    if (event !== lastEvent) {
+      lastEvent = event;
+      note.replaceChildren();
+      if (event) {
+        const stamp = document.createElement('strong'), why = document.createElement('span');
+        stamp.textContent = 'First mistake · ' + event.time.toFixed(1) + ' s';
+        why.textContent = event.detail;
+        note.append(stamp, why);
+        pinLabel.textContent = event.label;
+      }
+    }
+    // A past mistake remains in the caption. Never mark the robot as currently
+    // wrong while it is undoing that mistake or on an error-free run.
+    const live = !!event && (s.phase === 'running' || s.phase === 'failed');
+    if (pin.hidden === live) pin.hidden = !live;
+    if (!live) return;
+    const [x,y] = room.project(...scene.pinAt(s));
+    const at = 'translate(' + ((left+x*scale)/pixelsX).toFixed(1) + 'px,' + ((top+y*scale)/pixelsY).toFixed(1) + 'px)';
+    if (at !== lastPinPosition) { pin.style.transform = at; lastPinPosition = at; }
+  }
   function paint() {
     if (!framed) return;
     if (scene.policy.drawFrame) {
@@ -95,6 +121,7 @@
       buttonText.textContent = s.phase === 'success' ? 'Try again' : s.phase === 'correcting' ? 'Correcting' : 'Rethink';
     }
     if (lastAction !== s.action) { lastAction = action.textContent = s.action; }
+    paintDecision();
     if (scene.labels.length) {
       const flags = task === 'service' ? [s.rinsed,s.chilled,s.served] : s.milestones;
       const mask = flags.reduce((bits,done,i)=>bits | (Number(!!done)<<i),0);
@@ -111,6 +138,7 @@
   function tick(now) {
     ticket = 0;
     if (!visible || document.hidden) { lastTime = null; return; }
+    if (motion.matches) { reducedEnd(); lastTime = null; return; }
     // Real elapsed time, substepped for continuous contact and endpoint tests.
     // Never catch up hidden-tab time when the visitor returns.
     const elapsed = lastTime === null ? 0 : Math.min(.08, (now-lastTime)/1000);

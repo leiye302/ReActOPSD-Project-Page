@@ -25,6 +25,12 @@
       return [walk(d.dock[0],d.dock[1],action),face(d.face,action)];
     }
     const transfer=(item,end,action)=>({type:'transfer',item,to:end,target:stations[end]?.pos,duration:.72,action,
+      start:()=>{
+        if(s.phase==='running'&&!s.firstMistake&&item.id==='guide'&&item.at==='guideSlot'&&end==='hand'){
+          s.intent='guide';
+          s.firstMistake=Object.freeze({time:pose.t,target:'guide',label:'Wrong book',detail:'Picked the red guide, not the blue atlas.'});
+        }
+      },
       finish:()=>{if(end==='hand')item.selected=true;}});
     const lift=(b,action)=>[hold(.32,1,action),transfer(b,'hand',action)];
     function take(b,at,line){return [...to(at,line),...lift(b,line)];}
@@ -44,7 +50,10 @@
     function prepare(b) {
       const n=title(b.id);
       return [
-        ...take(b,b.id+'Slot',b.id==='guide'?'Mistaking the red guide for the requested atlas.':'Fetching the blue atlas from returns.'),
+        ...(b.id==='guide'
+          ? [...to('guideSlot','Looking through the returns cart.'),hold(.32,1,'Checking the returned titles.'),
+             transfer(b,'hand','Picking up the red travel guide.')]
+          : take(b,'atlasSlot','Fetching the blue atlas from returns.')),
         ...put(b,'scanner','Taking the '+n+' to the scanner.'),
         work(b,'scan','scanner','scan',1,2.10,'Scanning the '+n+' into the hold.'),
         ...lift(b,'Lifting the scanned '+n+'.'),
@@ -84,8 +93,8 @@
     function reset(){
       Object.assign(pose,engine.pose(3.48,3.28,-1.9));motor.reset();
       for(const id of ['atlas','guide'])s.books[id]={id,at:id+'Slot',pos:stations[id+'Slot'].pos.slice(),scan:0,band:0,selected:false};
-      Object.assign(s,{phase:'running',intent:'guide',action:'Mistaking the red guide for the requested atlas.',effect:'',focus:null,effectProgress:0});
-      s.milestones.fill(false);queue=prepare(s.books.guide);active=null;return s;
+      Object.assign(s,{phase:'running',intent:null,firstMistake:null,action:'Reading the hold request for the blue atlas.',effect:'',focus:null,effectProgress:0});
+      s.milestones.fill(false);queue=[hold(1.55,0,s.action),...prepare(s.books.guide)];active=null;return s;
     }
     function rethink(){
       if(s.phase!=='running'&&s.phase!=='failed')return false;

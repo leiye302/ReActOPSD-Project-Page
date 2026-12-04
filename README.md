@@ -12,6 +12,8 @@ After the benchmark overview, try Rethink in three miniature environments:
 
 Press **Rethink** while the robot works or after it fails. The simulation keeps its position, the items and completed work; only the plan changes. Switching tasks suspends each episode until you return. These are original, scripted illustrations inspired by ALFWorld-style household tasks, not recorded benchmark episodes or live model inference. All run entirely in the browser.
 
+In the library and glasshouse, a pin marks the first wrong choice on the book or irrigation selector itself. The caption remembers when it happened, even after correction. Intervene before that choice and no mistake is recorded.
+
 The household before/after examples and paired GenEvolve image comparisons follow. The method diagram, reconsideration heatmaps, training curves and full benchmark table complete the page.
 
 ## Run locally

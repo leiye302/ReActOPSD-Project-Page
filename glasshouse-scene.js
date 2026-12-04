@@ -25,9 +25,13 @@
     function reset() {
       Object.assign(body,pose(3.95,3.10,1.1)); motion.reset();
       plants.forEach((p,i)=>{p.at='nursery';p.water=0;p.pos.splice(0,3,...slot('nursery',i));});
-      Object.assign(s,{phase:'running',target:'sun',watering:null,action:'Choosing the sunny bench for the ferns.'});
+      Object.assign(s,{phase:'running',target:null,firstMistake:null,watering:null,action:'Reading the care instructions for the ferns.'});
       current=null;finish=false;
-      queue=[...approach([6.58,0,0],s.action),hold(.55,'Selecting the sunny irrigation line.',.85)];
+      queue=[hold(1.55,s.action),...approach([6.58,0,0],'Locating the irrigation controls.'),
+        {...hold(.55,'Selecting the sunny irrigation line.',.85),start:()=>{
+          s.target='sun';
+          s.firstMistake=Object.freeze({time:body.t,target:'sun',label:'Wrong bench',detail:'Selected direct sun for shade-loving ferns.'});
+        }}];
       update();return s;
     }
     function rethink() {
@@ -74,7 +78,7 @@
       if(!current) {
         if (!queue.length)next();
         if (!queue.length)return;
-        current=queue.shift();s.action=current.action;
+        current=queue.shift();s.action=current.action;current.start?.();
       }
       const c=current;let done;
       if(c.type==='water') {
