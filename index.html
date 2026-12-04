@@ -11,10 +11,12 @@
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
 <link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><script defer src="plates.js"></script>
+<link rel="stylesheet" href="kitchen.css">
+<script defer src="kitchen-room.js"></script><script defer src="kitchen-actor.js"></script><script defer src="kitchen-policy.js"></script><script defer src="kitchen.js"></script>
 </head>
 <body><a class="skip" href="#results">Skip to results</a>
 <header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
-  <a href="#results">Five benchmarks</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
+  <a href="#results">Five benchmarks</a><a href="#kitchen">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
 </div></div><button class="github-slot project-resource" type="button" disabled>GitHub <span aria-hidden="true">↗</span></button><a class="project-resource" href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section id="top" class="opening" aria-labelledby="opening-title">
@@ -29,6 +31,28 @@
   </figure>
 </section>
 <section id="results" class="chapter" aria-label="Results"></section>
+<section id="kitchen" class="chapter" aria-labelledby="kitchen-title">
+  <div class="kitchen-sheet">
+    <header class="kitchen-head">
+      <p class="kitchen-kicker">ALFWorld <span aria-hidden="true">/</span> Interactive simulation</p>
+      <h2 id="kitchen-title">Put the apple in the fridge.</h2>
+      <p class="kitchen-intro">The agent has the wrong plan. Press <strong>Rethink</strong> at any point to change its next move.</p>
+    </header>
+    <figure class="kitchen-stage" aria-label="Interactive third-person kitchen">
+      <div class="kitchen-view">
+        <canvas id="kitchen-canvas" width="1000" height="520" role="img" aria-label="A small robot carries a red apple in a kitchen with a counter and a fridge."></canvas>
+        <noscript><p>This interactive scene needs JavaScript.</p></noscript>
+      </div>
+      <figcaption class="kitchen-controls">
+        <p class="kitchen-status" role="status" aria-atomic="true"><i aria-hidden="true"></i><span id="kitchen-action">The agent is holding the apple.</span></p>
+        <button type="button" id="kitchen-rethink" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17h3c4 0 5-3 6.5-6s3-5 6.5-5m-4-3 4 3-3 4M4 17h3c4 0 6 2 11 2" /></svg>
+          <span>Rethink</span>
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 <section id="field" class="chapter" aria-label="Household actions"></section>
 <span id="screening" class="section-alias" aria-hidden="true"></span>
 <section id="studio" class="chapter" aria-label="Image generation"></section>
