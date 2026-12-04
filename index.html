@@ -11,8 +11,10 @@
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
 <link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><script defer src="plates.js"></script>
-<link rel="stylesheet" href="kitchen.css?v=2">
-<script defer src="kitchen-door.js"></script><script defer src="kitchen-room.js?v=2"></script><script defer src="kitchen-actor.js"></script><script defer src="kitchen-policy.js?v=2"></script><script defer src="kitchen-service.js"></script><script defer src="kitchen.js?v=2"></script>
+<link rel="stylesheet" href="kitchen.css?v=3">
+<script defer src="kitchen-door.js"></script><script defer src="kitchen-room.js?v=2"></script><script defer src="kitchen-actor.js"></script><script defer src="kitchen-policy.js?v=2"></script><script defer src="kitchen-service.js"></script>
+<script defer src="scene-motion.js"></script><script defer src="library-art.js"></script><script defer src="library-scene.js"></script>
+<script defer src="glasshouse-art.js"></script><script defer src="glasshouse-scene.js"></script><script defer src="kitchen.js?v=3"></script>
 </head>
 <body><a class="skip" href="#results">Skip to results</a>
 <header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
@@ -31,20 +33,23 @@
   </figure>
 </section>
 <section id="results" class="chapter" aria-label="Results"></section>
+<span id="demo" class="section-alias" aria-hidden="true"></span>
 <section id="kitchen" class="chapter" aria-labelledby="kitchen-title">
   <div class="kitchen-sheet">
     <header class="kitchen-head">
       <div class="kitchen-topline">
-        <p class="kitchen-kicker">ALFWorld <span aria-hidden="true">/</span> Interactive simulation</p>
-        <div class="kitchen-tasks" role="group" aria-label="Choose a kitchen task">
-          <button type="button" data-task="quick" aria-pressed="false">Quick task</button>
+        <p class="kitchen-kicker"><span class="scene-setting">Kitchen</span> <span aria-hidden="true">/</span> Scripted simulation</p>
+        <div class="kitchen-tasks" role="group" aria-label="Choose an interactive task">
           <button type="button" data-task="service" aria-pressed="true">Meal prep</button>
+          <button type="button" data-task="library" aria-pressed="false">Library</button>
+          <button type="button" data-task="glasshouse" aria-pressed="false">Glasshouse</button>
+          <button type="button" data-task="quick" aria-pressed="false">Quick task</button>
         </div>
       </div>
       <h2 id="kitchen-title">Rinse, chill, then serve.</h2>
       <p class="kitchen-intro"><span>The agent rinses the apple but forgets to chill it.</span> Press <strong>Rethink</strong> to change its plan.</p>
     </header>
-    <figure class="kitchen-stage" aria-label="Interactive third-person kitchen">
+    <figure class="kitchen-stage" aria-label="Interactive third-person simulation">
       <div class="kitchen-view">
         <canvas id="kitchen-canvas" width="1000" height="520" role="img" aria-label="A small robot prepares an apple in a kitchen with a sink, a fridge and a serving plate."></canvas>
         <noscript><p>This interactive scene needs JavaScript.</p></noscript>

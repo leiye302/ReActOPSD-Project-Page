@@ -4,9 +4,13 @@ Interactive project page for *When Teachers Follow Student Errors: Restoring Act
 
 [Visit the project page](https://leiye302.github.io/ReActOPSD-Project-Page/)
 
-After the benchmark overview, [try Rethink in a miniature kitchen](https://leiye302.github.io/ReActOPSD-Project-Page/#kitchen). In **Meal prep**, the agent washes an apple but serves it warm. Intervene while it works or after it fails: it keeps the progress it has made, chills the fruit behind a closed fridge door, then retrieves it and serves it cold. The [quick task](https://leiye302.github.io/ReActOPSD-Project-Page/?task=quick#kitchen) is still available. Switching tasks preserves each episode.
+After the benchmark overview, try Rethink in three miniature environments:
 
-These original, scripted ALFWorld-style scenarios illustrate action correction; they are not recorded benchmark episodes or live model inference. Both run entirely in the browser. The robot uses a hands-free floor sensor beside the fridge, outside the sweep of the door.
+- [Library](https://leiye302.github.io/ReActOPSD-Project-Page/?task=library#demo): the robot chooses a red travel guide instead of the requested blue atlas. It can scan and band a book perfectly and still put the wrong one on hold.
+- [Glasshouse](https://leiye302.github.io/ReActOPSD-Project-Page/?task=glasshouse#demo): the robot chooses the sunny bench for two shade-loving ferns. A late intervention must move both pots, but the water they have already received still counts.
+- [Meal prep](https://leiye302.github.io/ReActOPSD-Project-Page/?task=service#kitchen): the robot rinses an apple but skips chilling before serving. The original [quick task](https://leiye302.github.io/ReActOPSD-Project-Page/?task=quick#kitchen) is also available.
+
+Press **Rethink** while the robot works or after it fails. The simulation keeps its position, the items and completed work; only the plan changes. Switching tasks suspends each episode until you return. These are original, scripted illustrations inspired by ALFWorld-style household tasks, not recorded benchmark episodes or live model inference. All run entirely in the browser.
 
 The household before/after examples and paired GenEvolve image comparisons follow. The method diagram, reconsideration heatmaps, training curves and full benchmark table complete the page.
 
@@ -20,4 +24,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000/`. There is no build step. Figures, demo images, fonts and scripts are served locally. The demos support touch, keyboard navigation and the system's reduced-motion setting. Font licenses are in `assets/fonts/`.
 
-Optional: run `node tests/kitchen.cjs` to check the kitchen's state transitions at different intervention times and simulation rates.
+Optional: run `node tests/kitchen.cjs` and `node tests/scenes.cjs` to check state transitions and recovery at different intervention times.

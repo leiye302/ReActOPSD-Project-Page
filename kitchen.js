@@ -7,16 +7,20 @@
   const buttonText = button.querySelector('span');
   const action = document.querySelector('#kitchen-action');
   const tasks = [...section.querySelectorAll('.kitchen-tasks button')];
-  const steps = section.querySelector('.kitchen-steps'), milestones = [...steps.children];
+  const steps = section.querySelector('.kitchen-steps');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {KitchenRoom:room, KitchenActor:actor, KitchenDoor:door, KitchenPolicy:quick, KitchenService:service} = window;
   if (!room || !actor || !door || !quick || !service) return;
-  const episodes = {quick:quick.create(actor.hand), service:service.create(actor.hand)};
-  const copy = {
-    quick:['Put the apple in the fridge.', 'The agent heads for the counter instead.', 'A robot carries an apple to a counter or a fridge.'],
-    service:['Rinse, chill, then serve.', 'The agent rinses the apple but forgets to chill it.', 'A robot prepares an apple in a kitchen with a sink, a fridge and a serving plate.']
+  // Each episode owns its physics and its clock. Switching rooms suspends the
+  // previous episode; only the selected simulation receives animation frames.
+  const scenes = {
+    quick: {policy:quick, setting:'Kitchen', title:'Put the apple in the fridge.', intro:'The agent heads for the counter instead.', alt:'A robot carries an apple to a counter or a fridge.', labels:[]},
+    service: {policy:service, setting:'Kitchen', title:'Rinse, chill, then serve.', intro:'The agent rinses the apple but forgets to chill it.', alt:'A robot prepares an apple in a kitchen with a sink, a fridge and a serving plate.', labels:['Rinse','Chill','Serve']},
+    library: {policy:window.LibraryEpisode, setting:'Circulation desk', title:'Prepare the blue atlas for pickup.', intro:'The agent takes the red guide and processes it as if it were the atlas.', alt:'A library robot chooses between a red guide and a blue atlas, scans a book, bands it and takes it to the pickup desk.', labels:['Atlas','Scan','Band','Pickup']},
+    glasshouse: {policy:window.GlasshouseEpisode, setting:'Glasshouse', title:'Set both ferns in the shade.', intro:'Both ferns need shade and water. The agent chooses the sunny bench.', alt:'A greenhouse robot moves two potted ferns between the nursery, a sunny bench and a shaded bench, and waters them.', labels:['Lace fern','Sword fern','Water both']}
   };
-  let task, world, s;
+  const episodes = new Map();
+  let task, scene, world, s;
   // The miniature is lit and painted only once per resize. Moving the robot
   // never requires repainting the floor, tiles, cupboards or window.
   const layers = [0, 1, 2].map(() => {
@@ -50,13 +54,18 @@
     for (const el of [...layers, canvas]) { el.width = pw; el.height = ph; }
     scale = Math.min(pw/985, ph/525);
     left = (pw-1000*scale)/2; top = (ph-520*scale)/2;
-    clear(base); room.drawBase(base);
-    if (task === 'service') room.drawServiceBase(base);
+    clear(base);
+    if (scene.policy.drawBase) scene.policy.drawBase(base);
+    else {
+      room.drawBase(base);
+      if (task === 'service') room.drawServiceBase(base);
+    }
+    // Clear intermediate kitchen depth layers when replacing the entire room.
+    clear(far); clear(fridge);
     paintedDoor = -1; framed = true;
     paint();
   }
-  function paint() {
-    if (!framed) return;
+  function paintKitchen() {
     if (s.door !== paintedDoor || s.cooling || wasCooling) {
       clear(fridge);
       room.drawDoor(fridge, s.door);
@@ -73,19 +82,28 @@
     if (behind) actor.apple(fruitLayer, s.applePos);
     actor.draw(bodyLayer, s.pose);
     if (!behind) actor.apple(fruitLayer, s.applePos);
+  }
+  function paint() {
+    if (!framed) return;
+    if (scene.policy.drawFrame) {
+      clear(near);
+      scene.policy.drawFrame(near, s);
+    } else paintKitchen();
     if (lastPhase !== s.phase) {
       lastPhase = section.dataset.phase = s.phase;
       button.disabled = s.phase === 'correcting';
       buttonText.textContent = s.phase === 'success' ? 'Try again' : s.phase === 'correcting' ? 'Correcting' : 'Rethink';
     }
     if (lastAction !== s.action) { lastAction = action.textContent = s.action; }
-    if (task === 'service') {
-      const count = Number(s.rinsed) + Number(s.chilled) + Number(s.served);
-      if (count !== lastMilestones) {
-        lastMilestones = count;
-        milestones.forEach((el,i) => {
-          el.dataset.done = String(i < count);
-          if (i === count) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+    if (scene.labels.length) {
+      const flags = task === 'service' ? [s.rinsed,s.chilled,s.served] : s.milestones;
+      const mask = flags.reduce((bits,done,i)=>bits | (Number(!!done)<<i),0);
+      if (mask !== lastMilestones) {
+        lastMilestones = mask;
+        const next = flags.findIndex(done=>!done);
+        Array.from(steps.children).forEach((el,i) => {
+          el.dataset.done = String(!!flags[i]);
+          if (i === next) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
         });
       }
     }
@@ -124,26 +142,36 @@
   });
   function choose(id) {
     if (task === id) return;
-    task = section.dataset.task = id; world = episodes[id]; s = world.state;
-    const [title, intro, alt] = copy[id];
-    section.querySelector('#kitchen-title').textContent = title;
-    section.querySelector('.kitchen-intro span').textContent = intro;
-    canvas.setAttribute('aria-label',alt);
+    scene = scenes[id];
+    if (!episodes.has(id)) episodes.set(id,scene.policy.create(actor.hand));
+    task = section.dataset.task = id; world = episodes.get(id); s = world.state;
+    section.querySelector('.scene-setting').textContent = scene.setting;
+    section.querySelector('#kitchen-title').textContent = scene.title;
+    section.querySelector('.kitchen-intro span').textContent = scene.intro;
+    canvas.setAttribute('aria-label',scene.alt);
     tasks.forEach(el=>el.setAttribute('aria-pressed', String(el.dataset.task === id)));
-    steps.hidden = id !== 'service';
+    steps.replaceChildren(...scene.labels.map(label=>{
+      const li=document.createElement('li'); li.textContent=label; return li;
+    }));
+    steps.hidden = !scene.labels.length;
     lastAction = lastPhase = lastMilestones = undefined;
     if (framed) size(true);
     refresh();
   }
-  choose(new URLSearchParams(location.search).get('task') === 'quick' ? 'quick' : 'service');
-  tasks.forEach(el=>el.addEventListener('click',()=>{
-    choose(el.dataset.task);
-    if (location.protocol !== 'file:') {
-      const url = new URL(location.href);
-      url.searchParams.set('task',task);
-      history.replaceState(history.state,'',url);
-    }
-  }));
+  const requested = new URLSearchParams(location.search).get('task');
+  choose(Object.hasOwn(scenes,requested) && scenes[requested].policy ? requested : 'service');
+  tasks.forEach(el=>{
+    if (!scenes[el.dataset.task]?.policy) { el.disabled=true; return; }
+    el.addEventListener('click',()=>{
+      choose(el.dataset.task);
+      if (location.protocol !== 'file:') {
+        const url = new URL(location.href);
+        url.searchParams.set('task',task);
+        url.hash = 'demo';
+        history.replaceState(history.state,'',url);
+      }
+    });
+  });
   new ResizeObserver(() => { if (visible) size(); }).observe(stage);
   new IntersectionObserver(entries => {
     const entry = entries[entries.length-1];
