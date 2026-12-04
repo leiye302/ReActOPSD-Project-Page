@@ -11,11 +11,11 @@
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
 <link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><link rel="stylesheet" href="opening.css?v=6"><script defer src="plates.js"></script>
-<link rel="stylesheet" href="workshop.css?v=5"><link rel="stylesheet" href="action-lock-in.css?v=2">
+<link rel="stylesheet" href="workshop.css?v=5"><link rel="stylesheet" href="library-policy.css"><link rel="stylesheet" href="action-lock-in.css?v=2">
 <script defer src="scene-rig.js"></script><script defer src="scene-actor.js"></script><script defer src="scene-motion.js?v=5"></script>
-<script defer src="library-art.js?v=5"></script><script defer src="library-scene.js?v=4"></script>
+<script defer src="library-art.js?v=5"></script><script defer src="library-scene.js?v=5"></script><script defer src="library-policy.js"></script>
 <script defer src="glasshouse-art.js?v=5"></script><script defer src="glasshouse-scene.js?v=4"></script>
-<script defer src="print-art.js"></script><script defer src="print-scene.js"></script><script defer src="workshop.js"></script>
+<script defer src="print-art.js"></script><script defer src="print-scene.js"></script><script defer src="workshop.js?v=2"></script>
 </head>
 <body><a class="skip" href="#approach">Skip to how ReActOPSD works</a>
 <header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
@@ -102,6 +102,18 @@
         <div class="decision-pin" aria-hidden="true" hidden><span></span></div>
         <noscript><p>This interactive scene needs JavaScript.</p></noscript>
       </div>
+      <aside class="library-policy" aria-labelledby="library-policy-title" aria-describedby="library-policy-source" hidden>
+        <div class="lp-heading">
+          <div class="lp-topline">
+            <svg class="lp-glyph" viewBox="0 0 28 21" fill="none" aria-hidden="true"><path d="M2 4h23M2 10.5h15M2 17h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="25" cy="4" r="2.3" fill="currentColor"/></svg>
+            <span class="lp-state"><i aria-hidden="true"></i><span class="lp-state-text">Original plan</span></span>
+          </div>
+          <h3 id="library-policy-title">Action distribution</h3>
+          <p id="library-policy-source">Illustrative probabilities, not model scores.</p>
+        </div>
+        <ul class="lp-rows" aria-label="Candidate actions and their probabilities"></ul>
+        <div class="lp-note"><span class="lp-note-key">Station</span><span class="lp-note-value">Hold request</span></div>
+      </aside>
       <figcaption class="kitchen-controls">
         <div class="kitchen-readout">
           <ol class="kitchen-steps" aria-label="Task progress"><li>Atlas</li><li>Scan</li><li>Band</li><li>Pickup</li></ol>

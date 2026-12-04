@@ -18,6 +18,8 @@ Press **Rethink** while the robot works or after it fails. The simulation keeps 
 
 In each scene, a pin marks the first wrong choice on the book, irrigation selector or ink well itself. The caption remembers when it happened, even after correction. Intervene before that choice and no mistake is recorded.
 
+The Library also shows an **illustrative action distribution**. Its percentages are authored for the simulation, not model scores or benchmark data. The plot follows the current physical operation. Press Rethink to see the weight move to the first repair the scene actually needs; a marker preserves the previous choice during the switch. Glasshouse and Print studio keep the full-width scene layout.
+
 The household before/after examples and paired GenEvolve image comparisons follow. Reconsideration heatmaps, training curves and the full benchmark table complete the page.
 
 ## Run locally
@@ -30,4 +32,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000/`. There is no build step. Figures, demo images, fonts and scripts are served locally. The demos support touch, keyboard navigation and the system's reduced-motion setting. Font licenses are in `assets/fonts/`.
 
-Optional: run `node tests/scenes.cjs` and `node tests/print.cjs` to check state transitions and recovery at different intervention times.
+Optional: run `node tests/scenes.cjs`, `node tests/print.cjs` and `node tests/library-policy.cjs` to check scene recovery, decision synchronization and probability totals.

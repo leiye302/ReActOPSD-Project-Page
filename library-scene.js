@@ -17,6 +17,10 @@
     const motor=engine.create(pose,handFn);
     const s={pose,books:{},milestones:[false,false,false,false],target:'atlas'};
     let queue,active;
+    // A semantic decision can span several motor commands (walk, turn, grasp).
+    // The side panel reads this cue; it never advances or selects a command.
+    function cue(id,commands){for(const c of commands)c.decision=id;return commands;}
+    function select(id){if(id!==s.decision){s.decision=id;s.decisionAt=pose.t;}}
     const walk=(x,z,action)=>({type:'walk',x,z,action});
     const face=(angle,action)=>({type:'face',angle,action});
     const hold=(duration,reach,action)=>({type:'pose',duration,reach,action,mode:reach?'reach':'idle'});
@@ -48,20 +52,21 @@
       };
     }
     function prepare(b) {
-      const n=title(b.id);
+      const n=title(b.id), key=op=>b.id+'.'+op;
       return [
         ...(b.id==='guide'
-          ? [...to('guideSlot','Looking through the returns cart.'),hold(.32,1,'Checking the returned titles.'),
-             transfer(b,'hand','Picking up the red travel guide.')]
-          : take(b,'atlasSlot','Fetching the blue atlas from returns.')),
-        ...put(b,'scanner','Taking the '+n+' to the scanner.'),
-        work(b,'scan','scanner','scan',1,2.10,'Scanning the '+n+' into the hold.'),
-        ...lift(b,'Lifting the scanned '+n+'.'),
-        ...put(b,'bindery','Carrying the '+n+' to the binding mat.'),
-        work(b,'band','bindery','band',1,2.35,'Fitting a pickup band to the '+n+'.'),
-        ...lift(b,'Lifting the banded '+n+'.'),
-        ...put(b,'pickup','Placing the '+n+' on the pickup trolley.'),
-        walk(5.12,3.38,'Checking the pickup request against the volume.')
+          ? [...cue('browse',to('guideSlot','Looking through the returns cart.')),
+             ...cue('titles',[hold(.32,1,'Checking the returned titles.')]),
+             ...cue(key('pick'),[transfer(b,'hand','Picking up the red travel guide.')])]
+          : cue(key('pick'),take(b,'atlasSlot','Fetching the blue atlas from returns.'))),
+        ...cue(key('toScan'),put(b,'scanner','Taking the '+n+' to the scanner.')),
+        ...cue(key('scan'),[work(b,'scan','scanner','scan',1,2.10,'Scanning the '+n+' into the hold.')]),
+        ...cue(key('liftScanned'),lift(b,'Lifting the scanned '+n+'.')),
+        ...cue(key('toBind'),put(b,'bindery','Carrying the '+n+' to the binding mat.')),
+        ...cue(key('band'),[work(b,'band','bindery','band',1,2.35,'Fitting a pickup band to the '+n+'.')]),
+        ...cue(key('liftBanded'),lift(b,'Lifting the banded '+n+'.')),
+        ...cue(key('toPickup'),put(b,'pickup','Placing the '+n+' on the pickup trolley.')),
+        ...cue(key('verify'),[walk(5.12,3.38,'Checking the pickup request against the volume.')])
       ];
     }
     function wrongUndo(b) {
@@ -69,38 +74,35 @@
       const q=[];let at=b.at;
       // Track where the guide will be after queued operations. If interrupted
       // at a workstation, use it there instead of lifting and putting it back.
-      function fetch(line){
-        if(at==='hand') return;
-        if(at==='transit')q.push(transfer(b,'hand',line));
-        else q.push(...take(b,at,line));
-        at='hand';
-      }
-      function moveTo(place,line) {
-        if(at===place){q.push(...to(place,line));return;}
-        fetch(line);q.push(...put(b,place,line));at=place;
+      function moveTo(place,line,id) {
+        if(at===place){q.push(...cue(id,to(place,line)));return;}
+        const fetch=at==='hand'?[]:at==='transit'?[transfer(b,'hand',line)]:take(b,at,line);
+        q.push(...cue(id,[...fetch,...put(b,place,line)]));at=place;
       }
       if(b.band>0){
-        moveTo('bindery','Taking back the red guide to remove its band.');
-        q.push(work(b,'unband','bindery','band',0,.45+1.2*b.band,'Removing the red guide’s pickup band.'));
+        moveTo('bindery','Taking back the red guide to remove its band.','undo.toBind');
+        q.push(...cue('undo.unband',[work(b,'unband','bindery','band',0,.45+1.2*b.band,'Removing the red guide’s pickup band.')]));
       }
       if(b.scan>0){
-        moveTo('scanner','Returning the red guide to the scanner.');
-        q.push(work(b,'void','scanner','scan',0,.45+1.05*b.scan,'Voiding the hold on the red guide.'));
+        moveTo('scanner','Returning the red guide to the scanner.','undo.toScan');
+        q.push(...cue('undo.void',[work(b,'void','scanner','scan',0,.45+1.05*b.scan,'Voiding the hold on the red guide.')]));
       }
-      moveTo('guideSlot','Returning the red guide to its original slot.');
+      moveTo('guideSlot','Returning the red guide to its original slot.','undo.return');
       return q;
     }
     function reset(){
       Object.assign(pose,engine.pose(3.48,3.28,-1.9));motor.reset();
       for(const id of ['atlas','guide'])s.books[id]={id,at:id+'Slot',pos:stations[id+'Slot'].pos.slice(),scan:0,band:0,selected:false};
-      Object.assign(s,{phase:'running',intent:null,firstMistake:null,action:'Reading the hold request for the blue atlas.',effect:'',focus:null,effectProgress:0});
-      s.milestones.fill(false);queue=[hold(1.55,0,s.action),...prepare(s.books.guide)];active=null;return s;
+      Object.assign(s,{phase:'running',intent:null,firstMistake:null,decision:'read',decisionAt:0,intervention:null,action:'Reading the hold request for the blue atlas.',effect:'',focus:null,effectProgress:0});
+      s.milestones.fill(false);queue=[...cue('read',[hold(1.55,0,s.action)]),...prepare(s.books.guide)];active=null;return s;
     }
     function rethink(){
       if(s.phase!=='running'&&s.phase!=='failed')return false;
       motor.cancel();active=null;
-      Object.assign(s,{phase:'correcting',intent:'atlas',action:'The request is for the blue atlas.',effect:'',focus:null,effectProgress:0});
-      queue=[...wrongUndo(s.books.guide),...prepare(s.books.atlas)];return true;
+      queue=[...wrongUndo(s.books.guide),...prepare(s.books.atlas)];
+      s.intervention={time:pose.t,from:s.decision,age:pose.t-s.decisionAt,to:queue[0].decision};
+      Object.assign(s,{phase:'correcting',intent:'atlas',action:queue[0].action,effect:'',focus:null,effectProgress:0});
+      select(queue[0].decision);return true;
     }
     function terminal(){
       const a=s.books.atlas,g=s.books.guide;
@@ -115,7 +117,7 @@
         if(!active){
           active=queue.shift();
           if(!active){terminal();return false;}
-          s.action=active.action;active.start?.();
+          select(active.decision);s.action=active.action;active.start?.();
         }
         const a=s.books.atlas,g=s.books.guide;
         const done=motor.run(active,dt,a.at==='hand'||g.at==='hand');
