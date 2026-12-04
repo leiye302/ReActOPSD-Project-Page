@@ -1,9 +1,9 @@
-/* An articulated kitchen helper. Geometry, materials and animation are drawn locally. */
+/* The articulated robot shared by the interactive dioramas. Geometry, materials and animation are drawn locally. */
 (() => {
   'use strict';
   const TAU = 2 * Math.PI;
   const viewYaw = Math.atan2(43, 89);
-  const project = a => window.KitchenRoom.project(a[0], a[1], a[2]);
+  const project = a => window.SceneRig.project(a[0], a[1], a[2]);
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 
   function point(p, side, height, forward, yaw = p.yaw) {
@@ -188,24 +188,5 @@
     arm(c, p, -near); body(c, p); arm(c, p, near); head(c, p);
     c.restore();
   }
-  function apple(c, pos) {
-    const [x, y] = project(pos);
-    c.save(); c.translate(x, y);
-    c.beginPath(); c.moveTo(.1, -9.4);
-    c.bezierCurveTo(-4, -12.3, -12.1, -11.9, -13.3, -4.0);
-    c.bezierCurveTo(-15.2, 4, -8.1, 13.3, -3.2, 13);
-    c.quadraticCurveTo(.4, 11.7, 3, 12.7);
-    c.bezierCurveTo(9.8, 14, 15, 2.2, 13.4, -4.7);
-    c.bezierCurveTo(12.1, -11.5, 4.8, -13.4, .1, -9.4);
-    const skin = c.createRadialGradient(-5,-5,.4,1,2,16);
-    skin.addColorStop(0, '#ff9772'); skin.addColorStop(.34,'#f36245');
-    skin.addColorStop(.77,'#ce3f31'); skin.addColorStop(1,'#9e332e');
-    c.fillStyle = skin; c.fill();
-    oval(c, -5.7, -5.2, 2.2, 3.8, 'rgba(255,220,171,.78)', .62);
-    c.beginPath(); c.moveTo(.25,-8.8); c.quadraticCurveTo(1,-13.8,3.2,-16.1);
-    c.lineCap='round'; c.lineWidth=1.7; c.strokeStyle='#624730'; c.stroke();
-    c.beginPath(); c.moveTo(1.8,-12.7); c.quadraticCurveTo(2.9,-19.3,10.2,-18.5);
-    c.quadraticCurveTo(8.7,-12,1.8,-12.7); c.fillStyle='#66894c'; c.fill(); c.restore();
-  }
-  window.KitchenActor = { draw, hand, apple };
+  window.SceneActor = {draw,hand};
 })();

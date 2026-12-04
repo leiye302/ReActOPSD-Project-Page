@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const w={};
-for(const name of ['kitchen-room','kitchen-actor','kitchen-policy','scene-motion',
+for(const name of ['scene-rig','scene-actor','scene-motion',
   'library-art','library-scene','glasshouse-art','glasshouse-scene']) {
   const file=path.join(__dirname,'..',name+'.js');
   vm.compileFunction(fs.readFileSync(file,'utf8'),['window'],{filename:name+'.js'})(w);
@@ -79,7 +79,7 @@ const greenhouse={
   ]
 };
 function trace(d,hz,cut) {
-  const ep=d.episode.create(w.KitchenActor.hand), s=ep.state, items=d.items(s);
+  const ep=d.episode.create(w.SceneActor.hand), s=ep.state, items=d.items(s);
   assert.equal(s.firstMistake,null);let event=null;
   const physical=()=>[s.pose.x,s.pose.z,s.pose.yaw,s.pose.gait,s.pose.reach,
     ...items.flatMap(p=>[p.at,...p.pos]), ...d.facts(s)];
@@ -97,7 +97,7 @@ function trace(d,hz,cut) {
     items.forEach((p,i)=>{
       const displacement=Math.hypot(...p.pos.map((v,k)=>v-before[i][k]));
       assert(displacement<9/hz+.005,'Object jumped instead of moving continuously');
-      if(p.at==='hand')assert.deepEqual(p.pos,w.KitchenActor.hand(s.pose));
+      if(p.at==='hand')assert.deepEqual(p.pos,w.SceneActor.hand(s.pose));
     });
   }
   for(let f=0;!cut(s)&&f<90*hz;f++)advance();
@@ -133,7 +133,7 @@ for(const domain of [library,greenhouse]){
     assert(late.finish>early.finish+4,'Late intervention should have consequences absent from early intervention');
     if(hz===60) console.log(domain.name+': first mistake '+late.event.time.toFixed(1)+'s; unassisted failure '+late.trigger.toFixed(1)+'s; correct at start '+early.finish.toFixed(1)+'s; correct after failure '+late.finish.toFixed(1)+'s total');
   }
-  const replay=domain.episode.create(w.KitchenActor.hand);
+  const replay=domain.episode.create(w.SceneActor.hand);
   replay.step(firstTime+.1);const original=replay.state.firstMistake;assert(original);
   replay.reset();replay.step(firstTime-.05);assert.equal(replay.state.firstMistake,null);
   replay.step(.1);assert.equal(replay.state.firstMistake.time,original.time);

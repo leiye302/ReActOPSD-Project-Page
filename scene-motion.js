@@ -16,7 +16,7 @@
     }
   }
   function create(p,handFn) {
-    const motor=window.KitchenPolicy.motor(p);
+    const motor=window.SceneRig.motor(p);
     const reach={type:'pass'};
     let active=null,elapsed=0,from=null;
     function cancel() { active=null;elapsed=0;from=null; }

@@ -1,7 +1,7 @@
 /* A cutaway glasshouse: cool linen on the north bench, afternoon light on the south. */
 (() => {
   'use strict';
-  const P=(x,y,z)=>window.KitchenRoom.project(x,y,z), pt=q=>P(...q), TAU=Math.PI*2;
+  const P=(x,y,z)=>window.SceneRig.project(x,y,z), pt=q=>P(...q), TAU=Math.PI*2;
   const slots={shade:[[.23,1.39,.87],[1.19,1.39,.87]],nursery:[[3.05,1.39,.87],[3.95,1.39,.87]],sun:[[5.72,1.39,.87],[6.75,1.39,.87]]};
   function path(c,ps){c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();}
   function poly(c,ps,color){path(c,ps);c.fillStyle=color;c.fill();}
@@ -252,7 +252,7 @@
     }
     const bodies=s.plants.map(p=>({d:p.pos[0]*43/89+p.pos[2],p}));
     bodies.push({d:s.pose.x*43/89+s.pose.z});
-    bodies.sort((a,b)=>a.d-b.d).forEach(o=>o.p?plant(c,o.p,s):window.KitchenActor.draw(c,s.pose));
+    bodies.sort((a,b)=>a.d-b.d).forEach(o=>o.p?plant(c,o.p,s):window.SceneActor.draw(c,s.pose));
     c.restore();
   }
   window.GlasshouseArt={slots,drawBase,drawFrame};

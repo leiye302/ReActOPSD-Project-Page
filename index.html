@@ -2,35 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
-<meta name="description" content="ReActOPSD. One thought. Two ways forward. An interactive research project on action-level self-distillation.">
-<title>ReActOPSD — One thought. Two ways forward.</title>
+<meta name="description" content="ReActOPSD teaches agents to reconsider an action without discarding the reasoning that led to it. Explore the research and try the interactive demos.">
+<title>ReActOPSD — Rethinking the next action</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="page.css?v=10"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="wheel.css"><link rel="stylesheet" href="finish.css">
-<script defer src="hero.js"></script><script defer src="mechanism.js"></script><script defer src="wheel.js?v=11"></script><script defer src="experience.js"></script>
+<script defer src="hero.js?v=5"></script><script defer src="mechanism.js"></script><script defer src="wheel.js?v=11"></script><script defer src="experience.js"></script>
 <link rel="stylesheet" href="trends.css?v=10"><script defer src="assets/trends/observations.js"></script><script defer src="trends.js?v=10"></script>
 <link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="screening.css"><link rel="stylesheet" href="fusion.css?v=10">
 <script defer src="contact.js?v=10"></script><script defer src="screening.js?v=9"></script>
-<link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><script defer src="plates.js"></script>
-<link rel="stylesheet" href="kitchen.css?v=4">
-<script defer src="kitchen-door.js"></script><script defer src="kitchen-room.js?v=2"></script><script defer src="kitchen-actor.js"></script><script defer src="kitchen-policy.js?v=2"></script><script defer src="kitchen-service.js"></script>
-<script defer src="scene-motion.js"></script><script defer src="library-art.js?v=4"></script><script defer src="library-scene.js?v=4"></script>
-<script defer src="glasshouse-art.js?v=4"></script><script defer src="glasshouse-scene.js?v=4"></script><script defer src="kitchen.js?v=4"></script>
+<link rel="stylesheet" href="plates.css"><link rel="stylesheet" href="editorial.css?v=11"><link rel="stylesheet" href="opening.css?v=5"><script defer src="plates.js"></script>
+<link rel="stylesheet" href="workshop.css?v=5">
+<script defer src="scene-rig.js"></script><script defer src="scene-actor.js"></script><script defer src="scene-motion.js?v=5"></script>
+<script defer src="library-art.js?v=5"></script><script defer src="library-scene.js?v=4"></script>
+<script defer src="glasshouse-art.js?v=5"></script><script defer src="glasshouse-scene.js?v=4"></script>
+<script defer src="print-art.js"></script><script defer src="print-scene.js"></script><script defer src="workshop.js"></script>
 </head>
 <body><a class="skip" href="#results">Skip to results</a>
 <header class="topbar"><a class="brand" href="#top">ReActOPSD</a><nav aria-label="Project navigation"><div class="chapters"><button type="button" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">Explore <span aria-hidden="true">⌄</span></button><div id="chapters-menu" hidden>
-  <a href="#results">Five benchmarks</a><a href="#kitchen">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
+  <a href="#results">Five benchmarks</a><a href="#demo">Try Rethink</a><a href="#field">Household actions</a><a href="#studio">Image generation</a><a href="#method">Method pipeline</a><a href="#diagnostic">When to rethink</a><a href="#training-curves">Training curves</a><a href="#main-results">Full results</a>
 </div></div><button class="github-slot project-resource" type="button" disabled>GitHub <span aria-hidden="true">↗</span></button><a class="project-resource" href="assets/paper/ReActOPSD.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav></header>
 <main>
-<section id="top" class="opening" aria-labelledby="opening-title">
-  <div class="o-type">
-    <h1 id="opening-title" class="hero-wordmark">ReActOPSD</h1>
-    <p class="hero-tagline">One thought. Two ways forward.</p>
-    <p class="o-caption">The fridge is closed. The agent thinks it might need a key.</p>
+<section id="top" class="project-opening" aria-labelledby="opening-title">
+  <div class="opening-spread">
+    <div class="opening-copy">
+      <h1 id="opening-title">ReActOPSD</h1>
+      <p class="opening-claim">Keep the reasoning.<br>Rethink the action.</p>
+      <a class="opening-try" href="#demo">Try Rethink <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg></a>
+    </div>
+    <figure class="opening-study" aria-label="A robot initially picks the red guide, puts it back, and picks up the requested blue atlas.">
+      <div class="opening-frame">
+        <div class="opening-fallback" aria-hidden="true"><i>Guide</i><b>Atlas</b></div>
+        <canvas id="opening-portrait" width="570" height="330" aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="opening-caption"><strong>Fetch the blue atlas.</strong><span aria-hidden="true">Checking the books.</span></figcaption>
+    </figure>
   </div>
-  <figure class="flow-stage" aria-label="One ALFWorld training example">
-    <canvas id="route-art" aria-hidden="true"></canvas>
-    <figcaption class="fork-output"><p class="fork-original"><span class="sr">Sampled action: </span>Go to the cabinet.</p><p class="fork-rethink"><span class="sr">Correction target: </span>Rethink <span aria-hidden="true">→</span> Open the fridge.</p></figcaption>
-  </figure>
 </section>
 <section id="results" class="chapter" aria-label="Results"></section>
 <span id="demo" class="section-alias" aria-hidden="true"></span>
@@ -38,27 +44,26 @@
   <div class="kitchen-sheet">
     <header class="kitchen-head">
       <div class="kitchen-topline">
-        <p class="kitchen-kicker"><span class="scene-setting">Kitchen</span> <span aria-hidden="true">/</span> Scripted simulation</p>
+        <p class="kitchen-kicker"><span class="scene-setting">Circulation desk</span> <span aria-hidden="true">/</span> Scripted simulation</p>
         <div class="kitchen-tasks" role="group" aria-label="Choose an interactive task">
-          <button type="button" data-task="service" aria-pressed="true">Meal prep</button>
-          <button type="button" data-task="library" aria-pressed="false">Library</button>
+          <button type="button" data-task="library" aria-pressed="true">Library</button>
           <button type="button" data-task="glasshouse" aria-pressed="false">Glasshouse</button>
-          <button type="button" data-task="quick" aria-pressed="false">Quick task</button>
+          <button type="button" data-task="print" aria-pressed="false">Print studio</button>
         </div>
       </div>
-      <h2 id="kitchen-title">Rinse, chill, then serve.</h2>
-      <p class="kitchen-intro"><span>The agent rinses the apple but forgets to chill it.</span> Press <strong>Rethink</strong> to change its plan.</p>
+      <h2 id="kitchen-title">Prepare the blue atlas for pickup.</h2>
+      <p class="kitchen-intro"><span>Scan the book, fit its band, then deliver it.</span> Press <strong>Rethink</strong> to change its plan.</p>
     </header>
     <figure class="kitchen-stage" aria-label="Interactive third-person simulation">
       <div class="kitchen-view">
-        <canvas id="kitchen-canvas" width="1000" height="520" role="img" aria-label="A small robot prepares an apple in a kitchen with a sink, a fridge and a serving plate."></canvas>
+        <canvas id="kitchen-canvas" width="1000" height="520" role="img" aria-label="A library robot chooses between a red guide and a blue atlas for pickup."></canvas>
         <div class="decision-pin" aria-hidden="true" hidden><span></span></div>
         <noscript><p>This interactive scene needs JavaScript.</p></noscript>
       </div>
       <figcaption class="kitchen-controls">
         <div class="kitchen-readout">
-          <ol class="kitchen-steps" aria-label="Task progress"><li>Rinse</li><li>Chill</li><li>Serve</li></ol>
-          <p class="kitchen-status" role="status" aria-atomic="true"><i aria-hidden="true"></i><span id="kitchen-action">The apple is on the counter.</span></p>
+          <ol class="kitchen-steps" aria-label="Task progress"><li>Atlas</li><li>Scan</li><li>Band</li><li>Pickup</li></ol>
+          <p class="kitchen-status" role="status" aria-atomic="true"><i aria-hidden="true"></i><span id="kitchen-action">Reading the hold request for the blue atlas.</span></p>
         </div>
         <p class="decision-note" role="status" aria-atomic="true"></p>
         <button type="button" id="kitchen-rethink" disabled>

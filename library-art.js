@@ -2,7 +2,7 @@
    nothing here advances the plan or changes which physical volume is in hand. */
 (() => {
   'use strict';
-  const P=(x,y,z)=>window.KitchenRoom.project(x,y,z);
+  const P=(x,y,z)=>window.SceneRig.project(x,y,z);
   const pt=a=>P(...a);
   function poly(c,points,fill) {
     c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill();
@@ -241,7 +241,7 @@
     const depth=(x,z)=>x*43/89+z;
     const items=[
       [depth(6.58,3.19)-.06,()=>trolley(c)],
-      [depth(s.pose.x,s.pose.z),()=>window.KitchenActor.draw(c,s.pose)]
+      [depth(s.pose.x,s.pose.z),()=>window.SceneActor.draw(c,s.pose)]
     ];
     for(const b of Object.values(s.books)){
       const [x,,z]=b.pos;

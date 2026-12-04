@@ -11,34 +11,30 @@
   const pin = stage.querySelector('.decision-pin'), pinLabel = pin.firstElementChild;
   const note = section.querySelector('.decision-note');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const {KitchenRoom:room, KitchenActor:actor, KitchenDoor:door, KitchenPolicy:quick, KitchenService:service} = window;
-  if (!room || !actor || !door || !quick || !service) return;
+  const {SceneRig:room, SceneActor:actor} = window;
+  if (!room || !actor) return;
   // Each episode owns its physics and its clock. Switching rooms suspends the
   // previous episode; only the selected simulation receives animation frames.
   const scenes = {
-    quick: {policy:quick, setting:'Kitchen', title:'Put the apple in the fridge.', intro:'The agent heads for the counter instead.', alt:'A robot carries an apple to a counter or a fridge.', labels:[]},
-    service: {policy:service, setting:'Kitchen', title:'Rinse, chill, then serve.', intro:'The agent rinses the apple but forgets to chill it.', alt:'A robot prepares an apple in a kitchen with a sink, a fridge and a serving plate.', labels:['Rinse','Chill','Serve']},
     library: {policy:window.LibraryEpisode, setting:'Circulation desk', title:'Prepare the blue atlas for pickup.', intro:'Scan the book, fit its band, then deliver it.', alt:'A library robot chooses between a red guide and a blue atlas, scans a book, bands it and takes it to the pickup desk.', labels:['Atlas','Scan','Band','Pickup'], pinAt:s=>s.books.guide.pos},
-    glasshouse: {policy:window.GlasshouseEpisode, setting:'Glasshouse', title:'Set both ferns in the shade.', intro:'Move the pots, then water each fern.', alt:'A greenhouse robot moves two potted ferns between the nursery, a sunny bench and a shaded bench, and waters them.', labels:['Lace fern','Sword fern','Water both'], pinAt:()=>[6.58,1.03,1.21]}
+    glasshouse: {policy:window.GlasshouseEpisode, setting:'Glasshouse', title:'Set both ferns in the shade.', intro:'Move the pots, then water each fern.', alt:'A greenhouse robot moves two potted ferns between the nursery, a sunny bench and a shaded bench, and waters them.', labels:['Lace fern','Sword fern','Water both'], pinAt:()=>[6.563,1.03,1.21]},
+    print: {policy:window.PrintEpisode, setting:'Letterpress atelier', title:'Print two blue waves.', intro:'Match the ink to the proof, then hang both prints to dry.', alt:'In a letterpress studio a robot inks a press, prints two wave patterns on separate sheets and places them on a drying rack.', labels:['Blue ink','First print','Second print'], pinAt:()=>window.PrintEpisode.layout.coral}
   };
   const episodes = new Map();
   let task, scene, world, s;
-  // The miniature is lit and painted only once per resize. Moving the robot
-  // never requires repainting the floor, tiles, cupboards or window.
-  const layers = [0, 1, 2].map(() => {
-    const layer = document.createElement('canvas');
-    layer.setAttribute('aria-hidden', 'true');
-    layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
-    stage.insertBefore(layer, canvas);
-    return layer;
-  });
+  // Keep the architectural backdrop cached; only the robot and working props
+  // are repainted during playback.
+  const layer = document.createElement('canvas');
+  layer.setAttribute('aria-hidden','true');
+  layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+  stage.insertBefore(layer,canvas);
   canvas.style.position = 'relative';
-  const [base, far, fridge, near] = [...layers, canvas].map(el => el.getContext('2d'));
-  if (!base || !far || !fridge || !near) {
+  const base=layer.getContext('2d'), near=canvas.getContext('2d');
+  if (!base || !near) {
     action.textContent = 'This scene needs a browser with Canvas support.';
     return;
   }
-  let paintedDoor = -1, wasCooling = false, lastAction, lastPhase, lastMilestones;
+  let lastAction, lastPhase, lastMilestones;
   let visible = false, framed = false, ticket = 0, lastTime = null;
   let scale = 1, left = 0, top = 0, pixelsX = 1, pixelsY = 1;
   let lastEvent, lastPinPosition;
@@ -54,38 +50,14 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pw = Math.round(w*dpr), ph = Math.round(h*dpr);
     if (!force && framed && pw === canvas.width && ph === canvas.height) return;
-    for (const el of [...layers, canvas]) { el.width = pw; el.height = ph; }
+    for (const el of [layer, canvas]) { el.width = pw; el.height = ph; }
     pixelsX = pw/w; pixelsY = ph/h;
-    scale = scene.pinAt && w>650 ? Math.min(pw/1015, ph/555) : Math.min(pw/985, ph/525);
+    scale = w>650 ? Math.min(pw/1015, ph/555) : Math.min(pw/985, ph/525);
     left = (pw-1000*scale)/2; top = (ph-520*scale)/2;
     clear(base);
-    if (scene.policy.drawBase) scene.policy.drawBase(base);
-    else {
-      room.drawBase(base);
-      if (task === 'service') room.drawServiceBase(base);
-    }
-    // Clear intermediate kitchen depth layers when replacing the entire room.
-    clear(far); clear(fridge);
-    paintedDoor = -1; framed = true;
+    scene.policy.drawBase(base);
+    framed = true;
     paint();
-  }
-  function paintKitchen() {
-    if (s.door !== paintedDoor || s.cooling || wasCooling) {
-      clear(fridge);
-      room.drawDoor(fridge, s.door);
-      if (s.cooling) room.drawCooling(fridge, s);
-      paintedDoor = s.door; wasCooling = !!s.cooling;
-    }
-    // The swinging panel is a separate layer. Compare each object's world
-    // position to that plane, then paint the hand/fruit in actor-depth order.
-    clear(far); clear(near);
-    if (s.water > 0) room.drawWater(far, s);
-    const bodyLayer = door.inFront(s.door,s.pose.x,s.pose.z) ? near : far;
-    const fruitLayer = s.appleAt !== 'fridge' && door.inFront(s.door,s.applePos[0],s.applePos[2]) ? near : far;
-    const behind = (s.applePos[0]-s.pose.x)*43/89 + (s.applePos[2]-s.pose.z) < 0;
-    if (behind) actor.apple(fruitLayer, s.applePos);
-    actor.draw(bodyLayer, s.pose);
-    if (!behind) actor.apple(fruitLayer, s.applePos);
   }
   function paintDecision() {
     const event = s.firstMistake || null;
@@ -111,10 +83,8 @@
   }
   function paint() {
     if (!framed) return;
-    if (scene.policy.drawFrame) {
-      clear(near);
-      scene.policy.drawFrame(near, s);
-    } else paintKitchen();
+    clear(near);
+    scene.policy.drawFrame(near, s);
     if (lastPhase !== s.phase) {
       lastPhase = section.dataset.phase = s.phase;
       button.disabled = s.phase === 'correcting';
@@ -123,7 +93,7 @@
     if (lastAction !== s.action) { lastAction = action.textContent = s.action; }
     paintDecision();
     if (scene.labels.length) {
-      const flags = task === 'service' ? [s.rinsed,s.chilled,s.served] : s.milestones;
+      const flags = s.milestones;
       const mask = flags.reduce((bits,done,i)=>bits | (Number(!!done)<<i),0);
       if (mask !== lastMilestones) {
         lastMilestones = mask;
@@ -187,7 +157,7 @@
     refresh();
   }
   const requested = new URLSearchParams(location.search).get('task');
-  choose(Object.hasOwn(scenes,requested) && scenes[requested].policy ? requested : 'service');
+  choose(Object.hasOwn(scenes,requested) && scenes[requested].policy ? requested : 'library');
   tasks.forEach(el=>{
     if (!scenes[el.dataset.task]?.policy) { el.disabled=true; return; }
     el.addEventListener('click',()=>{

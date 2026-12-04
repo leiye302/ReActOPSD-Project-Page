@@ -60,13 +60,13 @@
 @media (max-width: 420px) {
   .kitchen-tasks { width:100%; justify-content:space-between; }
   .kitchen-tasks button { flex:1 0 auto; min-height:40px; padding:5px 6px; font-size:13px; }
-  #kitchen:not([data-task="quick"]) .kitchen-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 10px; }
-  #kitchen:not([data-task="quick"]) .kitchen-readout { display:contents; }
+  #kitchen .kitchen-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 10px; }
+  #kitchen .kitchen-readout { display:contents; }
   .kitchen-steps { grid-column:1/-1; margin:0; flex-wrap:wrap; font-size:12px; }
   .kitchen-steps li+li::before { padding:0 .35em; }
 }
 @media (max-width: 320px) {
-  .kitchen-tasks { display:grid; grid-template-columns:1fr 1fr; border-radius:18px; }
+  .kitchen-tasks button { padding-inline: 3px; }
 }
 /* One annotation, in two registers: a pin on the offending object and a
    timestamp in the caption that is still readable after the repair. */
@@ -99,15 +99,15 @@
 .decision-note span { display: block; }
 #kitchen:is([data-phase="correcting"],[data-phase="success"]) .decision-note { border-color: #b7bdbe; }
 #kitchen:is([data-phase="correcting"],[data-phase="success"]) .decision-note strong { color: #50585b; }
-#kitchen:is([data-task="library"],[data-task="glasshouse"]) .kitchen-stage { border-color: #dadcd7; box-shadow: 0 5px 24px #22302908; }
+#kitchen .kitchen-stage { border-color: #dadcd7; box-shadow: 0 5px 24px #22302908; }
 #kitchen[data-task="library"] .kitchen-view { background: radial-gradient(ellipse at 48% 32%, #faf7ef, #efebe2 80%); }
 #kitchen[data-task="glasshouse"] .kitchen-view { background: radial-gradient(ellipse at 54% 32%, #f6f8ef, #e8ede5 80%); }
 @media (max-width: 720px) {
-  #kitchen:is([data-task="library"],[data-task="glasshouse"]) .kitchen-controls {
+  #kitchen .kitchen-controls {
     display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 12px; row-gap: 0;
   }
-  #kitchen:is([data-task="library"],[data-task="glasshouse"]) .kitchen-readout { display: block; grid-column: 1; grid-row: 1; }
-  #kitchen:is([data-task="library"],[data-task="glasshouse"]) #kitchen-rethink { grid-column: 2; grid-row: 1; }
+  #kitchen .kitchen-readout { display: block; grid-column: 1; grid-row: 1; }
+  #kitchen #kitchen-rethink { grid-column: 2; grid-row: 1; }
   .decision-note { grid-column: 1/-1; grid-row: 2; margin: 9px 0 0; padding: 6px 0 0; max-width: none; border: 0; border-top: 1px solid #e9e6e1; font-size: 12px; }
   .decision-note strong, .decision-note span { display: inline; }
   .decision-note span::before { content: ' '; white-space: pre; }
@@ -116,14 +116,15 @@
   .decision-pin span { padding: 3px 7px; bottom: 16px; font-size: 10px; }
   [data-task="glasshouse"] .decision-pin span { left: auto; right: -10px; }
   .decision-pin::before { height: 16px; }
-  #kitchen:is([data-task="library"],[data-task="glasshouse"]) .kitchen-steps { margin-bottom: 4px; }
+  #kitchen .kitchen-steps { margin-bottom: 4px; }
 }
 @media (min-width: 721px) and (max-height: 800px) {
   /* Keep the intervention and its cause in the same laptop viewport. */
-  #kitchen:is([data-task="library"],[data-task="glasshouse"]) { padding-top: 70px; }
-  #kitchen:is([data-task="library"],[data-task="glasshouse"]) .kitchen-head { margin-bottom: 18px; }
+  #kitchen { padding-top: 70px; }
+  #kitchen .kitchen-head { margin-bottom: 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .decision-pin:not([hidden]) span { animation: decision-arrive .28s ease-out both; }
   @keyframes decision-arrive { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 }
+#kitchen[data-task="print"] .kitchen-view { background: radial-gradient(ellipse at 48% 36%, #faf6ed, #ece8df 83%); }
